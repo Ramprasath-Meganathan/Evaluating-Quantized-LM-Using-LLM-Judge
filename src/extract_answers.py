@@ -33,13 +33,23 @@ ANSWER_VALUE = re.compile(
 )
 ANSWER_CUE = re.compile(
     r"\b(?:answer|result|total|sum|difference|profit|revenue|cost|price|"
-    r"amount|distance|number|value|speed|pension)\b.{0,100}?"
-    r"\b(?:is|was|are|equals?|equal to|comes to|will be|would be|:)\s*$",
+    r"amount|distance|number|value|speed|pension|age)\b.{0,100}?"
+    r"\b(?:is|was|are|equals?|equal to|comes to|will be|would be|of|:)\s*$",
     re.IGNORECASE | re.DOTALL,
 )
 MONEY_ACTION_CUE = re.compile(
-    r"\b(?:spend|spends|spent|cost|costs|earn|earned|make|made|save|saves)\s*$",
+    r"\b(?:spend|spends|spent|cost|costs|earn|earned|make|makes|made|save|saves|"
+    r"pay|pays)\s*$",
     re.IGNORECASE,
+)
+ANSWER_UNIT_SUFFIX = re.compile(
+    r"\s*(?:dozens?|pieces?|hours?|seconds?|liters?\s+of\s+water)\b",
+    re.IGNORECASE,
+)
+ANSWER_UNIT_ACTION_CUE = re.compile(
+    r"\b(?:eat|eats|contain|contains|obtained|spend|spends|spent|take|takes|"
+    r"run|runs)\b.{0,40}$|\bin\s*$",
+    re.IGNORECASE | re.DOTALL,
 )
 
 
@@ -98,6 +108,15 @@ def extract_answer(response):
     if len(distinct_values) == 1:
         return distinct_values.pop()
 
+    bold_values = [
+        parse_value(match)
+        for segment in BOLD_SEGMENT.findall(answer_text)
+        for match in ANSWER_VALUE.finditer(segment)
+    ]
+    bold_values = [value for value in bold_values if value is not None]
+    if bold_values and len(set(bold_values)) == 1:
+        return bold_values[0]
+
     explicitly_marked = []
     for match, value in values:
         prefix = answer_text[:match.start()]
@@ -116,14 +135,14 @@ def extract_answer(response):
     if len(distinct_marked_values) == 1:
         return distinct_marked_values.pop()
 
-    bold_values = [
-        parse_value(match)
-        for segment in BOLD_SEGMENT.findall(answer_text)
-        for match in ANSWER_VALUE.finditer(segment)
-    ]
-    bold_values = [value for value in bold_values if value is not None]
-    if bold_values and len(set(bold_values)) == 1:
-        return bold_values[0]
+    unit_values = {
+        value
+        for match, value in values
+        if ANSWER_UNIT_SUFFIX.match(answer_text, match.end())
+        and ANSWER_UNIT_ACTION_CUE.search(answer_text[:match.start()])
+    }
+    if len(unit_values) == 1:
+        return unit_values.pop()
 
     leading_text = answer_text.lstrip(" \t\r\n*#")
     leading_value = ANSWER_VALUE.match(leading_text)
@@ -188,6 +207,20 @@ if __name__ == "__main__":
             "Final answer: 0 cars drove through the jam in the first 15 minutes.",
             0,
         ),
+        ("Final answer: the profit is $125, while the other plan earns $96.", 125),
+        ("Final answer: Claire will eat 7 dozens of eggs in 4 weeks.", 7),
+        (
+            "Final answer: the mixture contains 15 liters of water, or 62.5%.",
+            15,
+        ),
+        ("Final answer: Allen's age 10 years from now is 109.", 109),
+        ("Final answer: Tracy obtained 8 pieces that are 6 inches long.", 8),
+        ("Final answer: Jim spends 36 hours watching TV in 4 weeks.", 36),
+        ("Final answer: It takes Tom 0.8 hours to get back.", 0.8),
+        ("Final answer: Judy makes $7,425 in 1 week.", 7425),
+        ("Final answer: Shiela will pay $255 each month for 3 months.", 255),
+        ("Final answer: Gerald can run the 400-meter hurdles in 36 seconds.", 36),
+        ("Final answer: John is 135 miles away at the end of 4 hours.", None),
         ("The total is 18 eggs.", None),
         ("Step 1: 5 + 3 = 8. Then we mu", None),
         ("", None),

@@ -22,8 +22,6 @@ def build_inputs(question, tokenizer, device):
 Think step by step and double-check your calculation. End with a separate line
 beginning with "Final answer:" followed by your computed numerical result. Do
 not leave the answer as a placeholder.
-Track all events and units, evaluate alternatives separately, and use compact
-equations for repeated items. Verify that your result answers the exact question.
 
 Problem:
 {question}
@@ -147,8 +145,6 @@ def generate_batch(
 Think step by step and double-check your calculation. End with a separate line
 beginning with "Final answer:" followed by your computed numerical result. Do
 not leave the answer as a placeholder.
-Track all events and units, evaluate alternatives separately, and use compact
-equations for repeated items. Verify that your result answers the exact question.
 
 Problem:
 {question}
