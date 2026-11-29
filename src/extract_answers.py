@@ -4,6 +4,10 @@ FINAL_ANSWER_MARKER = re.compile(
     r"final answer[\s*:]*\s*(?:is\s*)?",
     re.IGNORECASE,
 )
+CONCLUSION_MARKER = re.compile(
+    r"\b(?:therefore|thus|hence|in conclusion)\b",
+    re.IGNORECASE,
+)
 NUMBER_COMPONENT = (
     r"[+-]?"
     r"(?:\d{1,3}(?:,\d{3})+|\d+)"
@@ -69,14 +73,17 @@ def parse_value(match):
 
 
 def extract_answer(response):
-    """Extract an unambiguous numeric value from the final-answer section."""
+    """Extract an unambiguous numeric value from the answer or conclusion."""
     response = response.replace("\N{MINUS SIGN}", "-")
     markers = list(FINAL_ANSWER_MARKER.finditer(response))
 
-    if not markers:
-        return None
-
-    answer_text = response[markers[-1].end():]
+    if markers:
+        answer_text = response[markers[-1].end():]
+    else:
+        conclusions = list(CONCLUSION_MARKER.finditer(response))
+        if not conclusions:
+            return None
+        answer_text = response[conclusions[-1].start():]
     values = [
         (match, parse_value(match))
         for match in ANSWER_VALUE.finditer(answer_text)
@@ -140,6 +147,10 @@ if __name__ == "__main__":
         ("FINAL ANSWER: 9", 9),
         ("Final answer: 5\n...\nFinal answer: 8", 8),
         ("Final answer: <number>", None),
+        ("Therefore, the total is 104 hours.", 104),
+        ("Thus, the maximum number of boxes is 83.", 83),
+        ("Therefore, the final price is $58.75.", 58.75),
+        ("Therefore, the answer is 42 using 6 times 7.", 42),
         ("The total is 18 eggs.", None),
         ("Step 1: 5 + 3 = 8. Then we mu", None),
         ("", None),
