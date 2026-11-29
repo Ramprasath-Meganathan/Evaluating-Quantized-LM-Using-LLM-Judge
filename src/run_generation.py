@@ -63,14 +63,16 @@ def run(args):
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA GPU is not available.")
 
-    gpu_name = torch.cuda.get_device_name(0)
+    gpu_index = torch.cuda.current_device()
+    torch.cuda.set_device(gpu_index)
+    gpu_name = torch.cuda.get_device_name(gpu_index)
 
     gpu_memory_gb = (
-        torch.cuda.get_device_properties(0).total_memory
+        torch.cuda.get_device_properties(gpu_index).total_memory
         / 1024**3
     )
 
-    print("GPU:", gpu_name)
+    print(f"GPU: {gpu_name} (cuda:{gpu_index})")
     print(
         "GPU memory:",
         round(gpu_memory_gb, 2),
@@ -117,7 +119,7 @@ def run(args):
     )
 
     torch.cuda.empty_cache()
-    torch.cuda.reset_peak_memory_stats()
+    torch.cuda.reset_peak_memory_stats(gpu_index)
 
     total_start_time = time.perf_counter()
     total_generation_time = 0.0
@@ -237,7 +239,7 @@ def run(args):
     )
 
     peak_memory_mb = (
-        torch.cuda.max_memory_allocated()
+        torch.cuda.max_memory_allocated(gpu_index)
         / 1024**2
     )
 
