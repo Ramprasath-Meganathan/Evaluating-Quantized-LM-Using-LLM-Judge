@@ -101,6 +101,7 @@ def run(args):
     print("pad:", tokenizer.pad_token_id, tokenizer.pad_token)
     print("eos:", tokenizer.eos_token_id, tokenizer.eos_token)
     model = load_model(args.precision)
+    print(model.generation_config)
     print("dtype:", model.get_input_embeddings().weight.dtype)
     device = get_model_device(model)
 
@@ -176,7 +177,7 @@ def run(args):
                     "gpu": gpu_name,
                     "max_new_tokens": MAX_NEW_TOKENS,
                     "seed": SEED,
-                    "truncated": result["output_tokens"] >= MAX_NEW_TOKENS
+                    "truncated": result["truncated"],                
                 }
 
                 # Save each response immediately

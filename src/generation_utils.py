@@ -184,6 +184,10 @@ Problem:
             **inputs,
             max_new_tokens=max_new_tokens,
             do_sample=False,
+            repetition_penalty=1.0,
+            temperature=None,
+            top_p = None,
+            top_k = None,
             pad_token_id=tokenizer.pad_token_id,
             eos_token_id=tokenizer.eos_token_id,
             use_cache=True,
@@ -209,6 +213,7 @@ Problem:
         results.append({
             "response": response,
             "output_tokens": int((generated_ids != tokenizer.pad_token_id).sum()),
+            "truncated": not bool((generated_ids == tokenizer.eos_token_id).any()),
         })
 
     return results, batch_time
