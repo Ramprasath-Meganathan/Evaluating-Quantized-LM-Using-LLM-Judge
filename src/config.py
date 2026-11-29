@@ -3,7 +3,7 @@ import torch
 MODEL_NAME = "Qwen/Qwen2.5-1.5B-Instruct"
 
 SEED = 42
-MAX_NEW_TOKENS = 512
+MAX_NEW_TOKENS = 768
 BATCH_SIZE = 32
 MODEL_DTYPE = torch.float16
 

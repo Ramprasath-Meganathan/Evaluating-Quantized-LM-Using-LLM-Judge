@@ -34,9 +34,10 @@ ANSWER_VALUE = re.compile(
 ANSWER_CUE = re.compile(
     r"\b(?:answer|result|total|sum|difference|profit|revenue|cost|price|"
     r"amount|distance|number|value|speed|pension|age)\b.{0,100}?"
-    r"\b(?:is|was|are|equals?|equal to|comes to|will be|would be|of|:)\s*$",
+    r"\b(?:is|was|are|equals?|equal to|comes to|will be|would be|:)\s*$",
     re.IGNORECASE | re.DOTALL,
 )
+PROFIT_OF_CUE = re.compile(r"\bprofit\s+of\s*$", re.IGNORECASE)
 MONEY_ACTION_CUE = re.compile(
     r"\b(?:spend|spends|spent|cost|costs|earn|earned|make|makes|made|save|saves|"
     r"pay|pays)\s*$",
@@ -123,6 +124,7 @@ def extract_answer(response):
         marked_as_answer = (
             prefix.rstrip().endswith("=")
             or ANSWER_CUE.search(prefix)
+            or PROFIT_OF_CUE.search(prefix)
             or (
                 "$" in match.group()
                 and MONEY_ACTION_CUE.search(prefix)
@@ -201,6 +203,11 @@ if __name__ == "__main__":
         ),
         (
             "### Final answer:\nVincent saves $6 by buying 18 flowers.",
+            6,
+        ),
+        (
+            "### Final answer:\nVincent saves $6 by buying 18 flowers "
+            "at the better price (packages of 2).",
             6,
         ),
         (
