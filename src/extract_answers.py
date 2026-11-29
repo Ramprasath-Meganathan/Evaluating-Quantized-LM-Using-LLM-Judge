@@ -8,6 +8,7 @@ CONCLUSION_MARKER = re.compile(
     r"\b(?:therefore|thus|hence|in conclusion)\b",
     re.IGNORECASE,
 )
+BOLD_SEGMENT = re.compile(r"\*\*(.+?)\*\*", re.DOTALL)
 NUMBER_COMPONENT = (
     r"[+-]?"
     r"(?:\d{1,3}(?:,\d{3})+|\d+)"
@@ -32,12 +33,12 @@ ANSWER_VALUE = re.compile(
 )
 ANSWER_CUE = re.compile(
     r"\b(?:answer|result|total|sum|difference|profit|revenue|cost|price|"
-    r"amount|distance|number|value)\b[^0-9]{0,40}"
-    r"\b(?:is|was|equals?|equal to|comes to|:)\s*$",
-    re.IGNORECASE,
+    r"amount|distance|number|value|speed|pension)\b.{0,100}?"
+    r"\b(?:is|was|are|equals?|equal to|comes to|will be|would be|:)\s*$",
+    re.IGNORECASE | re.DOTALL,
 )
 MONEY_ACTION_CUE = re.compile(
-    r"\b(?:spend|spent|cost|costs|earn|earned|make|made)\s*$",
+    r"\b(?:spend|spends|spent|cost|costs|earn|earned|make|made|save|saves)\s*$",
     re.IGNORECASE,
 )
 
@@ -115,6 +116,22 @@ def extract_answer(response):
     if len(distinct_marked_values) == 1:
         return distinct_marked_values.pop()
 
+    bold_values = [
+        parse_value(match)
+        for segment in BOLD_SEGMENT.findall(answer_text)
+        for match in ANSWER_VALUE.finditer(segment)
+    ]
+    bold_values = [value for value in bold_values if value is not None]
+    if bold_values and len(set(bold_values)) == 1:
+        return bold_values[0]
+
+    leading_text = answer_text.lstrip(" \t\r\n*#")
+    leading_value = ANSWER_VALUE.match(leading_text)
+    if leading_value is not None:
+        value = parse_value(leading_value)
+        if value is not None:
+            return value
+
     return None
 
 if __name__ == "__main__":
@@ -151,6 +168,26 @@ if __name__ == "__main__":
         ("Thus, the maximum number of boxes is 83.", 83),
         ("Therefore, the final price is $58.75.", 58.75),
         ("Therefore, the answer is 42 using 6 times 7.", 42),
+        (
+            "Therefore, Marissa needs to walk at a speed of **6 miles per hour** "
+            "to achieve her desired average speed of 4 miles per hour.",
+            6,
+        ),
+        ("**Final answer:** Terry spends $75.00 over 30 days.", 75),
+        ("Final answer: Charlie's net profit for 20 candles is $30.00.", 30),
+        (
+            "Final answer: Marcy's annual pension after 30 years will be "
+            "$1,050,000.",
+            1050000,
+        ),
+        (
+            "### Final answer:\nVincent saves $6 by buying 18 flowers.",
+            6,
+        ),
+        (
+            "Final answer: 0 cars drove through the jam in the first 15 minutes.",
+            0,
+        ),
         ("The total is 18 eggs.", None),
         ("Step 1: 5 + 3 = 8. Then we mu", None),
         ("", None),
