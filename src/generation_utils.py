@@ -1,7 +1,6 @@
 import json
 import time
 from pathlib import Path
-import time
 import torch
 
 
@@ -20,8 +19,10 @@ def load_jsonl(path):
 
 def build_inputs(question, tokenizer, device):
     prompt = f"""Solve the following math problem.
-Think step by step, then end your answer with:
-Final answer: <number>
+Think step by step, then end with one line containing only the numeric answer,
+formatted exactly like this (replace 42 with the answer):
+Final answer: 42
+Do not include units, currency symbols, words, or calculations on that line.
 
 Problem:
 {question}
@@ -142,8 +143,10 @@ def generate_batch(
 
     for question in questions:
         prompt = f"""Solve the following math problem.
-Think step by step, then end your answer with:
-Final answer: <number>
+Think step by step, then end with one line containing only the numeric answer,
+formatted exactly like this (replace 42 with the answer):
+Final answer: 42
+Do not include units, currency symbols, words, or calculations on that line.
 
 Problem:
 {question}

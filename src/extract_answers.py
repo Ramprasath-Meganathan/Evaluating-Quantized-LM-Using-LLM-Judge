@@ -1,18 +1,114 @@
 import re
 
-FINAL_ANSWER = re.compile(
-    r"final answer[\s*:]*(?:is[\s*:]*)?[<\s]*(?:\\boxed\{)?\s*\$?\s*(-?\d[\d,]*(?:\.\d+)?)",
+FINAL_ANSWER_MARKER = re.compile(
+    r"final answer[\s*:]*\s*(?:is\s*)?",
+    re.IGNORECASE,
+)
+NUMBER_COMPONENT = (
+    r"[+-]?"
+    r"(?:\d{1,3}(?:,\d{3})+|\d+)"
+    r"(?:\.\d+)?"
+    r"(?:[eE][+-]?\d+)?"
+)
+UNSIGNED_NUMBER_COMPONENT = (
+    r"(?:\d{1,3}(?:,\d{3})+|\d+)"
+    r"(?:\.\d+)?"
+    r"(?:[eE][+-]?\d+)?"
+)
+ANSWER_VALUE = re.compile(
+    rf"(?<![\w.])\$?\s*(?:\\boxed\{{\s*)?"
+    rf"(?:(?P<mixed_whole>{NUMBER_COMPONENT})\s+"
+    rf"(?P<mixed_numerator>{UNSIGNED_NUMBER_COMPONENT})\s*/\s*"
+    rf"(?P<mixed_denominator>{UNSIGNED_NUMBER_COMPONENT})"
+    rf"|\\(?:d?frac)\s*\{{(?P<latex_numerator>{NUMBER_COMPONENT})\}}\s*"
+    rf"\{{(?P<latex_denominator>{NUMBER_COMPONENT})\}}"
+    rf"|(?P<numerator>{NUMBER_COMPONENT})\s*/\s*(?P<denominator>{NUMBER_COMPONENT})"
+    rf"|(?P<number>{NUMBER_COMPONENT}))"
+    rf"(?:\s*\}})?"
+)
+ANSWER_CUE = re.compile(
+    r"\b(?:answer|result|total|sum|difference|profit|revenue|cost|price|"
+    r"amount|distance|number|value)\b[^0-9]{0,40}"
+    r"\b(?:is|was|equals?|equal to|comes to|:)\s*$",
+    re.IGNORECASE,
+)
+MONEY_ACTION_CUE = re.compile(
+    r"\b(?:spend|spent|cost|costs|earn|earned|make|made)\s*$",
     re.IGNORECASE,
 )
 
-def extract_answer(response):
-    """Return the number after the last 'Final answer', or None if absent."""
-    matches = FINAL_ANSWER.findall(response)
 
-    if not matches:
+def parse_value(match):
+    def as_float(value):
+        return float(value.replace(",", ""))
+
+    if match.group("mixed_whole") is not None:
+        whole = as_float(match.group("mixed_whole"))
+        numerator = as_float(match.group("mixed_numerator"))
+        denominator = as_float(match.group("mixed_denominator"))
+        if denominator == 0:
+            return None
+        sign = -1 if whole < 0 else 1
+        return whole + sign * numerator / denominator
+
+    if match.group("latex_numerator") is not None:
+        numerator = as_float(match.group("latex_numerator"))
+        denominator = as_float(match.group("latex_denominator"))
+        if denominator == 0:
+            return None
+        return numerator / denominator
+
+    if match.group("numerator") is not None:
+        numerator = as_float(match.group("numerator"))
+        denominator = as_float(match.group("denominator"))
+        if denominator == 0:
+            return None
+        return numerator / denominator
+
+    return as_float(match.group("number"))
+
+
+def extract_answer(response):
+    """Extract an unambiguous numeric value from the final-answer section."""
+    response = response.replace("\N{MINUS SIGN}", "-")
+    markers = list(FINAL_ANSWER_MARKER.finditer(response))
+
+    if not markers:
         return None
 
-    return float(matches[-1].replace(",", ""))
+    answer_text = response[markers[-1].end():]
+    values = [
+        (match, parse_value(match))
+        for match in ANSWER_VALUE.finditer(answer_text)
+    ]
+    values = [(match, value) for match, value in values if value is not None]
+
+    if not values:
+        return None
+
+    distinct_values = {value for _, value in values}
+    if len(distinct_values) == 1:
+        return distinct_values.pop()
+
+    explicitly_marked = []
+    for match, value in values:
+        prefix = answer_text[:match.start()]
+        marked_as_answer = (
+            prefix.rstrip().endswith("=")
+            or ANSWER_CUE.search(prefix)
+            or (
+                "$" in match.group()
+                and MONEY_ACTION_CUE.search(prefix)
+            )
+        )
+        if marked_as_answer:
+            explicitly_marked.append(value)
+
+    distinct_marked_values = set(explicitly_marked)
+    if len(distinct_marked_values) == 1:
+        return distinct_marked_values.pop()
+
+    return None
 
 if __name__ == "__main__":
     test_cases = [
@@ -23,6 +119,20 @@ if __name__ == "__main__":
         ("**Final answer**: 18", 18),
         ("**Final answer: 18**", 18),
         ("Final answer: 18 eggs", 18),
+        ("Final answer: Josh made a profit of $50,000.", 50000),
+        ("Final answer: Billy sold 5 DVDs on Tuesday.", 5),
+        ("Final answer: 1/2", 0.5),
+        ("Final answer: \\frac{3}{4}", 0.75),
+        ("Final answer: \\boxed{1,250}", 1250),
+        ("Final answer: 1 1/2", 1.5),
+        ("Final answer: The result is 24, using 5 + 19.", 24),
+        ("Final answer: Sold 5 boxes for $20, total is $100.", 100),
+        ("Final answer: Cynthia will spend $16 after 60 days.", 16),
+        ("Final answer: There were 5 boxes and 2 shelves.", None),
+        ("Final answer: 5 boxes cost $20.", 20),
+        ("Final answer: We paid $20 for 5 items.", None),
+        ("Final answer: 1e3", 1000),
+        ("Final answer: 5 / 0", None),
         ("Final answer: \\boxed{18}", 18),
         ("Final answer: -5", -5),
         ("Final answer: 7.50", 7.5),
