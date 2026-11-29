@@ -19,9 +19,7 @@ def load_jsonl(path):
 
 def build_inputs(question, tokenizer, device):
     prompt = f"""Solve the following math problem.
-Think step by step and double-check your calculation. End with a separate line
-beginning with "Final answer:" followed by your computed numerical result. Do
-not leave the answer as a placeholder.
+Think step by step. End your response with a final line that starts with "Final answer:" and contains only the number, with no words, units, or currency symbols.
 
 Problem:
 {question}
@@ -142,9 +140,7 @@ def generate_batch(
 
     for question in questions:
         prompt = f"""Solve the following math problem.
-Think step by step and double-check your calculation. End with a separate line
-beginning with "Final answer:" followed by your computed numerical result. Do
-not leave the answer as a placeholder.
+Think step by step. End your response with a final line that starts with "Final answer:" and contains only the number, with no words, units, or currency symbols.
 
 Problem:
 {question}
