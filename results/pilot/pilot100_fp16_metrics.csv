@@ -1,0 +1,2 @@
+model,precision,gpu,num_dataset_records,completed_this_run,batch_size,peak_gpu_memory_mb,total_elapsed_seconds,total_generation_seconds,average_time_per_problem_seconds,total_output_tokens,tokens_per_second,max_new_tokens,seed
+Qwen/Qwen2.5-1.5B-Instruct,fp16,Tesla T4,100,100,32,3762.09228515625,80.89008393800003,80.79414798199991,0.8079414798199991,21709,268.69520308372506,768,42

@@ -1,0 +1,1687 @@
+problem_id,precision,prediction,reference,correct,has_answer,truncated,output_tokens,reasoning_step_count,response
+0,fp16,18.0,18.0,1,True,False,281,2,"To solve this problem, let's break it down step by step:
+
+1. **Calculate the total number of eggs laid per day:**
+   Janet's ducks lay 16 eggs per day.
+
+2. **Calculate the number of eggs eaten for breakfast:**
+   Janet eats 3 eggs for breakfast every morning.
+   \[
+   \text{Eggs eaten for breakfast} = 3
+   \]
+
+3. **Calculate the number of eggs used to bake muffins:**
+   Janet uses 4 eggs to bake muffins for her friends every day.
+   \[
+   \text{Eggs used for muffins} = 4
+   \]
+
+4. **Calculate the number of eggs left for the farmers' market:**
+   Subtract the eggs eaten for breakfast and the eggs used for muffins from the total number of eggs laid.
+   \[
+   \text{Eggs left for market} = 16 - 3 - 4 = 9
+   \]
+
+5. **Calculate the total earnings from selling the eggs at the farmers' market:**
+   Janet sells each egg for $2.
+   \[
+   \text{Total earnings} = 9 \times 2 = 18
+   \]
+
+Therefore, Janet makes $18 every day at the farmers' market.
+
+Final answer: 18"
+1,fp16,3.0,3.0,1,True,False,151,2,"To solve this problem, we need to calculate the total number of bolts of fiber required for the robe.
+
+1. First, we know that the robe takes 2 bolts of blue fiber.
+2. Next, we are told that it takes half that much white fiber. So, we calculate half of 2 bolts:
+   \[
+   \frac{2}{2} = 1 \text{ bolt of white fiber}
+   \]
+3. Now, we add the blue fiber and the white fiber together to find the total number of bolts:
+   \[
+   2 \text{ (blue fiber)} + 1 \text{ (white fiber)} = 3 \text{ bolts}
+   \]
+
+Final answer: 3"
+2,fp16,120000.0,70000.0,0,True,False,280,4,"To calculate the profit Josh made, we need to follow these steps:
+
+1. **Calculate the total cost of the house:**
+   - Cost of the house: $80,000
+   - Cost of repairs: $50,000
+   - Total cost = $80,000 + $50,000 = $130,000
+
+2. **Calculate the increase in the value of the house:**
+   - The house's value increased by 150%.
+   - Increase in value = 150% of $80,000
+   - Increase in value = 1.5 * $80,000 = $120,000
+
+3. **Calculate the total value of the house after repairs:**
+   - Total value = Original cost + Increase in value
+   - Total value = $130,000 + $120,000 = $250,000
+
+4. **Calculate the profit:**
+   - Profit = Total value - Total cost
+   - Profit = $250,000 - $130,000 = $120,000
+
+Final answer: $120,000"
+3,fp16,540.0,540.0,1,True,False,153,2,"To find the total meters James runs a week, we need to multiply the number of sprints by the distance of each sprint and then by the number of times he runs each week.
+
+Step 1: Calculate the distance for one run.
+Distance for one run = Number of sprints × Distance per sprint
+Distance for one run = 3 × 60 meters
+Distance for one run = 180 meters
+
+Step 2: Calculate the total distance for one week.
+Total distance for one week = Distance for one run × Number of times he runs each week
+Total distance for one week = 180 meters × 3
+Total distance for one week = 540 meters
+
+Final answer: 540 meters"
+4,fp16,2.0,20.0,0,True,False,206,2,"To find out how many cups of feed Wendi needs to give her chickens in the final meal of the day, we need to follow these steps:
+
+1. Calculate the total amount of feed given to the chickens in the morning and afternoon.
+2. Subtract the total amount of feed given in the morning and afternoon from the total amount of feed available.
+3. Divide the remaining amount of feed by the number of chickens to find out how much feed each chicken gets in the final meal.
+
+Let's go through these steps:
+
+1. Total feed given in the morning: 15 cups
+2. Total feed given in the afternoon: 25 cups
+3. Total feed given in the morning and afternoon: 15 + 25 = 40 cups
+4. Total feed available: 40 cups
+5. Number of chickens: 20
+6. Feed per chicken in the final meal: 40 / 20 = 2 cups
+
+Final answer: 2 cups"
+5,fp16,64.0,64.0,1,True,False,226,5,"To solve this problem, we need to calculate the total cost of the glasses Kylar is buying. 
+
+1. The first glass costs $5.
+2. The second glass costs 60% of $5, which is $5 * 0.60 = $3.
+3. The third glass costs 60% of $5, which is $5 * 0.60 = $3.
+4. This pattern continues for all 16 glasses.
+
+We can see that the cost of every second glass is $3, and the cost of every other glass is $5. 
+
+To find the total cost, we can calculate the cost of the first 8 glasses (which are all $5) and the cost of the next 8 glasses (which are all $3).
+
+Total cost = (Cost of first 8 glasses) + (Cost of next 8 glasses)
+Total cost = (8 * $5) + (8 * $3)
+Total cost = $40 + $24
+Total cost = $64
+
+Final answer: $64"
+6,fp16,260.0,260.0,1,True,False,184,3,"To solve this problem, we need to determine the number of sheep each city has and then sum them up.
+
+1. **Seattle's Sheep**: Seattle has 20 sheep.
+2. **Charleston's Sheep**: Charleston has 4 times as many sheep as Seattle. Therefore, Charleston has \(4 \times 20 = 80\) sheep.
+3. **Toulouse's Sheep**: Toulouse has twice as many sheep as Charleston. Therefore, Toulouse has \(2 \times 80 = 160\) sheep.
+
+Now, let's sum up the number of sheep for all three cities:
+- Seattle: 20 sheep
+- Charleston: 80 sheep
+- Toulouse: 160 sheep
+
+Total number of sheep = \(20 + 80 + 160 = 260\)
+
+Final answer: 260"
+7,fp16,120.0,160.0,0,True,False,252,4,"To solve this problem, we need to break it down into two parts: the time it takes to download the first 60% of the file and the time it takes to download the remaining 40% of the file after the restart.
+
+1. **First 60% of the file:**
+   - Carla can download 2 GB per minute.
+   - 60% of 200 GB is 120 GB.
+   - Time to download 120 GB = 120 GB / 2 GB/minute = 60 minutes.
+
+2. **After the restart:**
+   - Carla has to restart the download from the beginning.
+   - The remaining 40% of the file is 80 GB.
+   - Time to download 80 GB = 80 GB / 2 GB/minute = 40 minutes.
+
+3. **Total time:**
+   - Total time = Time to download first 60% + Time to restart + Time to download remaining 40%
+   - Total time = 60 minutes + 20 minutes + 40 minutes = 120 minutes.
+
+Final answer: 120 minutes"
+8,fp16,0.0,45.0,0,True,False,279,7,"To solve this problem, we need to calculate the total distance John has traveled and then subtract that from the distance he needs to travel to get home.
+
+1. **First leg of the journey:**
+   - Distance = Speed × Time = 60 mph × 3 hours = 180 miles
+
+2. **Second leg of the journey:**
+   - John spends the first 2 hours in traffic, so he doesn't move.
+   - He then spends 0.5 hours driving at 30 mph.
+     - Distance = Speed × Time = 30 mph × 0.5 hours = 15 miles
+   - The remaining time is 4 hours - 2 hours - 0.5 hours = 1.5 hours.
+   - He drives at 80 mph for 1.5 hours.
+     - Distance = Speed × Time = 80 mph × 1.5 hours = 120 miles
+
+3. **Total distance traveled:**
+   - Total distance = 180 miles + 15 miles + 120 miles = 315 miles
+
+4. **Distance to home:**
+   - Since John has traveled 315 miles and needs to travel 315 miles to get home, he is at home.
+
+Final answer: 0 miles"
+9,fp16,460.0,460.0,1,True,False,182,5,"To calculate Eliza's earnings for the week, we need to break down her work into regular hours and overtime hours.
+
+1. Regular hours: 40 hours
+   - Regular rate: $10/hour
+   - Earnings for regular hours: 40 hours * $10/hour = $400
+
+2. Overtime hours: 5 hours (45 hours total - 40 hours regular)
+   - Overtime rate: 1.2 times regular rate = $10/hour * 1.2 = $12/hour
+   - Earnings for overtime hours: 5 hours * $12/hour = $60
+
+3. Total earnings: Regular earnings + Overtime earnings
+   - Total earnings: $400 + $60 = $460
+
+Final answer: $460"
+10,fp16,366.0,366.0,1,True,False,240,5,"To find the total number of downloads over the three months, we need to calculate the number of downloads for each month and then sum them up.
+
+1. **First Month:**
+   The program had 60 downloads.
+
+2. **Second Month:**
+   The number of downloads in the second month was three times as many as the downloads in the first month.
+   \[
+   \text{Downloads in the second month} = 3 \times 60 = 180
+   \]
+
+3. **Third Month:**
+   The number of downloads in the third month was 30% less than the downloads in the second month.
+   \[
+   \text{Downloads in the third month} = 180 - (0.30 \times 180) = 180 - 54 = 126
+   \]
+
+4. **Total Downloads:**
+   Sum the downloads from all three months.
+   \[
+   \text{Total downloads} = 60 + 180 + 126 = 366
+   \]
+
+Final answer: 366"
+11,fp16,694.0,694.0,1,True,False,269,4,"To find the total cost, we need to calculate the cost of each type of pastry and then sum them up.
+
+1. **Donuts**: 
+   - Cost per dozen: $68
+   - Number of dozens: 3
+   - Total cost for donuts: \( 3 \times 68 = 204 \) dollars
+
+2. **Mini cupcakes**: 
+   - Cost per dozen: $80
+   - Number of dozens: 2
+   - Total cost for mini cupcakes: \( 2 \times 80 = 160 \) dollars
+
+3. **Mini cheesecakes**: 
+   - Cost per dozen: $55
+   - Number of dozens: 6
+   - Total cost for mini cheesecakes: \( 6 \times 55 = 330 \) dollars
+
+Now, we sum up the total costs for all the pastries:
+
+- Total cost for donuts: $204
+- Total cost for mini cupcakes: $160
+- Total cost for mini cheesecakes: $330
+
+- **Total cost**: \( 204 + 160 + 330 = 694 \) dollars
+
+Final answer: 694"
+12,fp16,12.0,13.0,0,True,False,224,4,"To determine how many years it will take before Carlos starts earning money on the lemon tree, we need to calculate the net profit per year and then find out how many years it takes to cover the initial cost of planting the tree.
+
+1. **Initial Cost of Planting**: $90
+2. **Annual Profit Calculation**:
+   - Annual revenue from selling lemons: \(7 \text{ lemons/year} \times \$1.5/\text{lemon} = \$10.5/\text{year}\)
+   - Annual cost of watering and feeding the tree: \$3/year
+   - Net annual profit: \( \$10.5 - \$3 = \$7.5/\text{year} \)
+
+3. **Years to Cover Initial Cost**:
+   - Number of years to cover the initial cost: \( \frac{\$90}{\$7.5/\text{year}} = 12 \text{ years} \)
+
+After 12 years, Carlos will start earning money on the lemon tree.
+
+Final answer: 12 years"
+13,fp16,18.0,18.0,1,True,False,560,3,"Let's denote the total number of vacuum cleaners Melanie started with as \( x \).
+
+1. She sold a third of her vacuum cleaners at the green house, so she sold \( \frac{x}{3} \) vacuum cleaners.
+2. She then sold 2 more to the red house, so she sold \( \frac{x}{3} + 2 \) vacuum cleaners.
+3. After selling to the green and red houses, she had \( x - (\frac{x}{3} + 2) \) vacuum cleaners left.
+4. She then sold half of what was left at the orange house, so she sold \( \frac{1}{2} \left( x - \left( \frac{x}{3} + 2 \right) \right) \) vacuum cleaners.
+5. After selling to the orange house, she had \( x - \left( \frac{x}{3} + 2 \right) - \frac{1}{2} \left( x - \left( \frac{x}{3} + 2 \right) \right) \) vacuum cleaners left.
+6. According to the problem, she has 5 vacuum cleaners left, so we can set up the equation:
+   \[
+   x - \left( \frac{x}{3} + 2 \right) - \frac{1}{2} \left( x - \left( \frac{x}{3} + 2 \right) \right) = 5
+   \]
+7. Simplifying the equation:
+   \[
+   x - \frac{x}{3} - 2 - \frac{1}{2} \left( x - \frac{x}{3} - 2 \right) = 5
+   \]
+   \[
+   x - \frac{x}{3} - 2 - \frac{1}{2}x + \frac{1}{6}x + 1 = 5
+   \]
+   \[
+   x - \frac{x}{3} - \frac{1}{2}x + \frac{1}{6}x - 1 = 5
+   \]
+   \[
+   \frac{6x - 2x - 3x + x}{6} - 1 = 5
+   \]
+   \[
+   \frac{2x}{6} - 1 = 5
+   \]
+   \[
+   \frac{x}{3} - 1 = 5
+   \]
+   \[
+   \frac{x}{3} = 6
+   \]
+   \[
+   x = 18
+   \]
+
+Final answer: 18"
+14,fp16,60.0,60.0,1,True,False,262,5,"To find the percentage of students enrolled in hip-hop dance, we'll follow these steps:
+
+1. Calculate the number of students enrolled in contemporary dance.
+2. Determine the number of students remaining after contemporary dance enrollment.
+3. Calculate the number of students enrolled in jazz dance from the remaining students.
+4. Find the number of students enrolled in hip-hop dance.
+5. Calculate the percentage of students enrolled in hip-hop dance.
+
+Step 1: Calculate the number of students enrolled in contemporary dance.
+20% of 20 students = 0.20 * 20 = 4 students
+
+Step 2: Determine the number of students remaining after contemporary dance enrollment.
+20 - 4 = 16 students remaining
+
+Step 3: Calculate the number of students enrolled in jazz dance from the remaining students.
+25% of 16 students = 0.25 * 16 = 4 students
+
+Step 4: Find the number of students enrolled in hip-hop dance.
+16 - 4 = 12 students enrolled in hip-hop dance
+
+Step 5: Calculate the percentage of students enrolled in hip-hop dance.
+(12 / 20) * 100 = 60%
+
+Final answer: 60%"
+15,fp16,2971.0,125.0,0,True,False,276,3,"To determine the profit, we need to calculate the future value of each purchase plan based on the given market growth rates and then find the difference between the two.
+
+1. **Calculate the future value of jewelry:**
+   - Initial value of jewelry = $5,000
+   - Growth rate of jewelry = 2.5% = 0.025
+   - Future value of jewelry = $5,000 * (1 + 0.025) = $5,000 * 1.025 = $5,125
+
+2. **Calculate the future value of electronic gadgets:**
+   - Initial value of electronic gadgets = $8,000
+   - Growth rate of electronic gadgets = 1.2% = 0.012
+   - Future value of electronic gadgets = $8,000 * (1 + 0.012) = $8,000 * 1.012 = $8,096
+
+3. **Calculate the profit:**
+   - Profit = Future value of electronic gadgets - Future value of jewelry
+   - Profit = $8,096 - $5,125 = $2,971
+
+Final answer: $2,971"
+16,fp16,460.0,230.0,0,True,False,252,4,"To solve this problem, we need to calculate the distance covered by each train in the two days.
+
+First, let's calculate the distance covered by each train on the first day:
+- The first train travels 80 miles westward.
+- The second train also travels 80 miles westward.
+
+So, the total distance covered by each train on the first day is:
+\[ 80 \text{ miles} + 80 \text{ miles} = 160 \text{ miles} \]
+
+Next, let's calculate the distance covered by each train on the second day:
+- The first train travels 150 miles northward.
+- The second train also travels 150 miles northward.
+
+So, the total distance covered by each train on the second day is:
+\[ 150 \text{ miles} + 150 \text{ miles} = 300 \text{ miles} \]
+
+Therefore, the total distance covered by each train in the two days is:
+\[ 160 \text{ miles} + 300 \text{ miles} = 460 \text{ miles} \]
+
+Final answer: 460 miles"
+17,fp16,57500.0,57500.0,1,True,False,302,4,"To calculate Jill's annual salary, we need to calculate her earnings from both her teaching and coaching positions separately and then add them together.
+
+1. **Earnings from teaching:**
+   - Jill earns $20 per hour.
+   - She works 35 hours a week as a teacher.
+   - There are 50 weeks in a year.
+   - Therefore, her weekly earnings from teaching = $20/hour * 35 hours/week = $700/week.
+   - Her annual earnings from teaching = $700/week * 50 weeks/year = $35,000/year.
+
+2. **Earnings from coaching:**
+   - Jill earns $30 per hour.
+   - She works 15 hours a week as a cheerleading coach.
+   - There are 50 weeks in a year.
+   - Therefore, her weekly earnings from coaching = $30/hour * 15 hours/week = $450/week.
+   - Her annual earnings from coaching = $450/week * 50 weeks/year = $22,500/year.
+
+3. **Total annual salary:**
+   - Total annual salary = Earnings from teaching + Earnings from coaching = $35,000/year + $22,500/year = $57,500/year.
+
+Final answer: $57,500."
+18,fp16,7.0,7.0,1,True,False,239,3,"To solve this problem, we need to follow these steps:
+
+1. Determine how many eggs Claire eats in one day.
+2. Calculate how many eggs she eats in one week.
+3. Find out how many eggs she eats in 4 weeks.
+4. Convert the total number of eggs into dozens.
+
+Step 1: Claire makes a 3 egg omelet every morning.
+
+Step 2: There are 7 days in a week. So, in one week, she eats:
+\[ 3 \text{ eggs/day} \times 7 \text{ days/week} = 21 \text{ eggs/week} \]
+
+Step 3: In 4 weeks, she eats:
+\[ 21 \text{ eggs/week} \times 4 \text{ weeks} = 84 \text{ eggs} \]
+
+Step 4: To convert eggs into dozens, we divide by 12 (since 1 dozen = 12 eggs):
+\[ \frac{84 \text{ eggs}}{12 \text{ eggs/dozen}} = 7 \text{ dozens} \]
+
+Final answer: 7"
+19,fp16,6.0,6.0,1,True,False,195,4,"To solve this, first calculate the total time Marissa has already spent hiking. She took 1 hour for the first 4 miles and another hour for the next 2 miles, so she has spent 1 + 1 = 2 hours so far.
+
+The total distance of the trail is 12 miles. To achieve an average speed of 4 miles per hour, the total time needed to complete the trail is 12 miles / 4 mph = 3 hours.
+
+Since she has already spent 2 hours, she needs to spend 3 hours - 2 hours = 1 hour to complete the remaining distance.
+
+The remaining distance is 12 miles - 4 miles - 2 miles = 6 miles.
+
+To find the speed she needs to walk the remaining distance, divide the remaining distance by the time needed: 6 miles / 1 hour = 6 miles per hour.
+
+Final answer: 6 miles per hour."
+20,fp16,15.0,15.0,1,True,False,364,4,"To solve this problem, we need to calculate the amount of water in the orange drink and the pineapple drink before and after the spill, then find the total amount of water in the remaining 24 liters.
+
+1. **Calculate the amount of water in the orange drink:**
+   - The orange drink is two-thirds water.
+   - 10 liters of orange drink contain \( \frac{2}{3} \times 10 = \frac{20}{3} \) liters of water.
+
+2. **Calculate the amount of water in the pineapple drink:**
+   - The pineapple drink is three-fifths water.
+   - 15 liters of pineapple drink contain \( \frac{3}{5} \times 15 = 9 \) liters of water.
+
+3. **Calculate the total amount of water before the spill:**
+   - Total water = Water in orange drink + Water in pineapple drink
+   - Total water = \( \frac{20}{3} + 9 \)
+
+4. **Calculate the amount of water after the spill:**
+   - After spilling 1 liter of the orange drink, the remaining orange drink is 9 liters.
+   - The remaining orange drink contains \( \frac{2}{3} \times 9 = 6 \) liters of water.
+   - The total amount of water in the remaining 24 liters is the sum of the water in the remaining orange drink and the water in the pineapple drink.
+
+5. **Calculate the total amount of water in the remaining 24 liters:**
+   - Total water = Water in remaining orange drink + Water in pineapple drink
+   - Total water = 6 + 9 = 15 liters.
+
+Final answer: 15 liters"
+21,fp16,8.0,14.0,0,True,False,141,2,"To solve this problem, let's break it down step by step:
+
+1. **Determine Raymond's age when he had his son:**
+   - Samantha is currently 31 years old.
+   - Raymond was born 6 years before Samantha, so Raymond is 31 - 6 = 25 years old when he had his son.
+
+2. **Calculate the age of Raymond's son when Samantha is 31:**
+   - Raymond's son was born when Raymond was 23 years old.
+   - Since Samantha is now 31, the son was born 31 - 23 = 8 years ago.
+
+Final answer: 8 years ago"
+22,fp16,7.0,7.0,1,True,False,125,3,"To find out how many DVDs Billy sold on Tuesday, we need to add up the number of DVDs sold to each group of customers.
+
+First 3 customers bought 1 DVD each:
+3 customers * 1 DVD/customer = 3 DVDs
+
+Next 2 customers bought 2 DVDs each:
+2 customers * 2 DVDs/customer = 4 DVDs
+
+Last 3 customers didn't buy any DVDs:
+3 customers * 0 DVDs/customer = 0 DVDs
+
+Now, we add up all the DVDs sold:
+3 DVDs + 4 DVDs + 0 DVDs = 7 DVDs
+
+Final answer: 7 DVDs"
+23,fp16,8.0,8.0,1,True,False,266,2,"To solve this problem, we need to calculate the total time the candle burns and then determine how much shorter it will be after that time.
+
+1. Calculate the total time the candle burns:
+   - The candle burns from 1:00 PM to 5:00 PM.
+   - This is a 4-hour period.
+
+2. Calculate the total length of the candle that melts:
+   - The candle melts by 2 centimeters every hour.
+   - Over 4 hours, the total melting is \(4 \times 2 = 8\) centimeters.
+
+3. Determine the length of the candle at 5:00 PM:
+   - The candle was originally 100 centimeters long (assuming it was 100 centimeters at 1:00 PM).
+   - After 4 hours, it will be \(100 - 8 = 92\) centimeters long.
+
+4. Calculate how much shorter the candle will be:
+   - The candle will be 92 centimeters long at 5:00 PM.
+   - It was originally 100 centimeters long.
+   - The candle will be \(100 - 92 = 8\) centimeters shorter.
+
+Final answer: 8 centimeters shorter."
+24,fp16,26.0,26.0,1,True,False,218,3,"To find the original price of the book, we need to understand that the $19.50 Kyle paid is 75% of the original price (since a 25% discount means he paid 100% - 25% = 75% of the original price).
+
+Let's denote the original price as \( P \).
+
+Given that \( 75\% \) of \( P \) is equal to $19.50, we can write this as:
+\[ 0.75 \times P = 19.50 \]
+
+To find \( P \), we divide both sides of the equation by 0.75:
+\[ P = \frac{19.50}{0.75} \]
+
+Now, let's calculate the value of \( P \):
+\[ P = \frac{19.50}{0.75} = 26 \]
+
+So, the original price of the book was $26.
+
+Final answer: $26."
+25,fp16,,2.0,0,False,False,210,5,"To find out how many boxes of pizza Marie ordered, we need to calculate the total cost of the other items and then subtract that from the total amount she paid.
+
+First, let's calculate the total cost of the chicken meal, milk, and apples:
+
+- Chicken meal: $12
+- Milk: 5 packs * $3/pack = $15
+- Apples: 4 apples * $1.50/apple = $6
+
+Now, let's add these costs together:
+
+$12 + $15 + $6 = $33
+
+Marie paid a total of $50, so the cost of the boxes of pizza is:
+
+$50 - $33 = $17
+
+Since each box of pizza costs $8.50, we can find out how many boxes Marie ordered by dividing the total cost of the pizza by the cost per box:
+
+$17 / $8.50 = 2 boxes
+
+Final answer: Marie ordered 2 boxes of pizza."
+26,fp16,243.0,243.0,1,True,False,138,2,"To find out how much Mishka spent on all the clothing items, we need to calculate the cost of each type of clothing and then sum them up.
+
+1. Cost of shorts: 3 pairs * $16.50 = $49.50
+2. Cost of pants: 3 pairs * $22.50 = $67.50
+3. Cost of shoes: 3 pairs * $42 = $126
+
+Now, we add these amounts together:
+
+$49.50 + $67.50 + $126 = $243
+
+Final answer: $243"
+27,fp16,16.0,16.0,1,True,False,291,2,"To determine how much Cynthia will spend on ice cream after 60 days, we need to follow these steps:
+
+1. Calculate the total number of servings of ice cream Cynthia will consume in 60 days.
+2. Determine how many cartons of ice cream she will need.
+3. Calculate the total cost based on the number of cartons.
+
+Step 1: Calculate the total number of servings of ice cream Cynthia will consume in 60 days.
+Cynthia eats 1 serving of ice cream every night, so in 60 days, she will consume:
+\[ 1 \text{ serving/night} \times 60 \text{ nights} = 60 \text{ servings} \]
+
+Step 2: Determine how many cartons of ice cream she will need.
+Each carton contains 15 servings, so the number of cartons needed is:
+\[ \frac{60 \text{ servings}}{15 \text{ servings/carton}} = 4 \text{ cartons} \]
+
+Step 3: Calculate the total cost based on the number of cartons.
+Each carton costs $4.00, so the total cost for 4 cartons is:
+\[ 4 \text{ cartons} \times \$4.00/\text{carton} = \$16.00 \]
+
+Final answer: $16.00"
+28,fp16,25.0,25.0,1,True,False,107,2,"To find out how many miles Henry traveled between his first and second stops, we need to subtract the distance of his first stop from the distance of his second stop.
+
+First stop: 20 miles
+Second stop: 15 miles before the end of the trip, which means 60 miles - 15 miles = 45 miles
+
+Now, subtract the first stop distance from the second stop distance:
+45 miles - 20 miles = 25 miles
+
+Final answer: 25 miles"
+29,fp16,104.0,104.0,1,True,False,151,3,"Let's denote the cost of the boots as \( B \).
+
+Given:
+- One pair of heels costs $33.
+- The other pair of heels costs twice as much, so it costs \( 2 \times 33 = 66 \) dollars.
+- Together, the two pairs of heels cost $5 less than the boots, so \( 33 + 66 = B - 5 \).
+
+Now, let's solve for \( B \):
+
+\[ 33 + 66 = B - 5 \]
+\[ 99 = B - 5 \]
+\[ B = 99 + 5 \]
+\[ B = 104 \]
+
+Final answer: 104"
+30,fp16,109.0,109.0,1,True,False,226,3,"Let's break this down step by step:
+
+1. Let Darrell's age be \(7x\) and Allen's age be \(11x\), where \(x\) is a common multiplier.
+2. According to the problem, their total age is 162, so we can write the equation: \(7x + 11x = 162\).
+3. Simplifying the equation, we get \(18x = 162\).
+4. Solving for \(x\), we find \(x = 162 / 18 = 9\).
+5. Now, we can find their current ages: Darrell's age is \(7x = 7 \times 9 = 63\) and Allen's age is \(11x = 11 \times 9 = 99\).
+6. To find Allen's age 10 years from now, we add 10 to his current age: \(99 + 10 = 109\).
+
+Final answer: 109"
+31,fp16,80.0,80.0,1,True,False,213,4,"To find the average guess, we need to calculate the guesses of each friend and then find the average of those guesses.
+
+1. The first friend guessed 80 jelly beans.
+2. The second friend guessed 20 more than half of the first friend's guess. Half of 80 is 40, and 20 more than that is 60. So, the second friend guessed 60 jelly beans.
+3. The third friend guessed 25% more than the first friend's guess. 25% of 80 is 20, and adding that to the first friend's guess gives 100. So, the third friend guessed 100 jelly beans.
+
+Now, we add up all the guesses: 80 + 60 + 100 = 240.
+
+To find the average, we divide the total by the number of guesses, which is 3.
+
+240 / 3 = 80
+
+Final answer: 80"
+32,fp16,35.0,35.0,1,True,False,150,2,"To find out how many hours a week John spends taking care of dogs, we need to follow these steps:
+
+1. Calculate the total number of hours John spends walking and taking care of dogs each day.
+2. Multiply that by the number of days in a week.
+
+Step 1: Each dog takes 0.5 hours a day to walk and take care of their business. John takes care of 10 dogs.
+Total hours per day = 10 dogs * 0.5 hours/dog = 5 hours
+
+Step 2: There are 7 days in a week.
+Total hours per week = 5 hours/day * 7 days/week = 35 hours
+
+Final answer: 35 hours"
+33,fp16,70.0,70.0,1,True,False,190,6,"Let's denote the number of silver coins as S and the number of gold coins as G. According to the problem, we have two equations:
+
+1. G + S = 110 (total number of coins)
+2. G = S + 30 (30 more gold coins than silver coins)
+
+We can substitute the second equation into the first to solve for S:
+
+G + S = 110
+(S + 30) + S = 110
+2S + 30 = 110
+2S = 110 - 30
+2S = 80
+S = 40
+
+Now that we know there are 40 silver coins, we can find the number of gold coins:
+
+G = S + 30
+G = 40 + 30
+G = 70
+
+Final answer: 70"
+34,fp16,23.0,23.0,1,True,False,168,3,"To find out how many jewels Siobhan has, we need to follow these steps:
+
+1. Determine how many jewels Aaron has.
+2. Use the number of jewels Aaron has to find out how many jewels Siobhan has.
+
+Step 1: Determine how many jewels Aaron has.
+Raymond has 40 jewels. Aaron has 5 more jewels than half of Raymond's jewels.
+Half of Raymond's jewels is 40 / 2 = 20.
+Aaron has 20 + 5 = 25 jewels.
+
+Step 2: Use the number of jewels Aaron has to find out how many jewels Siobhan has.
+Siobhan has 2 fewer jewels than Aaron.
+So, Siobhan has 25 - 2 = 23 jewels.
+
+Final answer: 23"
+35,fp16,9.0,9.0,1,True,False,161,3,"To find the total points Mike scored, we need to calculate the points he scored in each segment of his play and then sum them up.
+
+1. In the first 20 minutes, Mike scored 4 points.
+2. In the second 20 minutes, he scored 25% more points than in the first 20 minutes. To find 25% of 4 points, we calculate 0.25 * 4 = 1 point. Therefore, he scored 4 + 1 = 5 points in the second 20 minutes.
+
+Now, we add the points from both segments:
+4 points (first 20 minutes) + 5 points (second 20 minutes) = 9 points in total.
+
+Final answer: 9"
+36,fp16,75.0,75.0,1,True,False,134,3,"To solve this, first calculate how many yogurts Terry eats in 30 days:
+2 yogurts/day * 30 days = 60 yogurts
+
+Next, determine how many sets of 4 yogurts Terry can buy with 60 yogurts:
+60 yogurts / 4 yogurts/set = 15 sets
+
+Now, calculate the total cost for these sets:
+15 sets * $5.00/set = $75.00
+
+Therefore, Terry spends $75.00 on yogurt over 30 days.
+
+Final answer: $75.00"
+37,fp16,2.0,2.0,1,True,False,182,4,"Step 1: Calculate the total money John made from selling the lego sets.
+13 lego sets * $15 each = $195
+
+Step 2: Calculate the total money spent on video games.
+8 video games * $20 each = $160
+
+Step 3: Calculate the total money John had before buying the video games.
+$195 (from lego sets) - $160 (spent on video games) = $35
+
+Step 4: Calculate the total money John has left after buying the video games.
+$35 (before video games) - $5 (left) = $30
+
+Step 5: Calculate the number of lego sets John still has.
+$30 (left) / $15 (per lego set) = 2 lego sets
+
+Final answer: 2"
+38,fp16,10.0,10.0,1,True,False,237,5,"To find out how fast John runs, we need to calculate the total distance he runs in a week and then divide it by the total number of hours he runs.
+
+First, let's calculate the total distance John runs in a week:
+- He runs 60 miles a week.
+
+Next, let's calculate the total number of hours he runs in a week:
+- He runs 3 days a week.
+- On the first day, he runs 3 hours.
+- On the other two days, he runs half as much as the first day, which is 3/2 = 1.5 hours.
+
+Now, let's calculate the total number of hours he runs:
+- Total hours = 3 (first day) + 1.5 (second day) + 1.5 (third day)
+- Total hours = 3 + 1.5 + 1.5 = 6 hours
+
+Finally, let's calculate his running speed:
+- Speed = Total distance / Total hours
+- Speed = 60 miles / 6 hours
+- Speed = 10 miles per hour
+
+Final answer: 10 miles per hour."
+39,fp16,18.0,18.0,1,True,False,328,7,"To solve this problem, we need to determine the speeds at which Dana can run, walk, and skip, and then calculate the distance she can travel in six hours based on the given time allocation.
+
+1. **Determine the speed Dana can run at:**
+   - Skip rate is half the run rate.
+   - Skip rate = 3 miles per hour.
+   - Run rate = 2 * Skip rate = 2 * 3 = 6 miles per hour.
+
+2. **Determine the speed Dana can walk at:**
+   - Run rate is four times the walk rate.
+   - Run rate = 4 * Walk rate.
+   - Walk rate = Run rate / 4 = 6 / 4 = 1.5 miles per hour.
+
+3. **Calculate the time spent running and walking:**
+   - Total time = 6 hours.
+   - Time spent running = 1/3 * 6 hours = 2 hours.
+   - Time spent walking = 2/3 * 6 hours = 4 hours.
+
+4. **Calculate the distance traveled in each activity:**
+   - Distance running = Run rate * Time running = 6 miles per hour * 2 hours = 12 miles.
+   - Distance walking = Walk rate * Time walking = 1.5 miles per hour * 4 hours = 6 miles.
+
+5. **Calculate the total distance traveled in six hours:**
+   - Total distance = Distance running + Distance walking = 12 miles + 6 miles = 18 miles.
+
+Final answer: 18 miles."
+40,fp16,8.0,8.0,1,True,False,180,2,"To find out how old Brandon's iPhone is, we need to follow these steps:
+
+1. Determine the age of Ben's iPhone.
+2. Use the age of Ben's iPhone to find the age of Brandon's iPhone.
+
+Step 1: Suzy's iPhone is 1 year old. Ben's iPhone is two times older than Suzy's iPhone.
+\[ \text{Age of Ben's iPhone} = 2 \times \text{Age of Suzy's iPhone} = 2 \times 1 = 2 \text{ years old} \]
+
+Step 2: Brandon's iPhone is four times as old as Ben's iPhone.
+\[ \text{Age of Brandon's iPhone} = 4 \times \text{Age of Ben's iPhone} = 4 \times 2 = 8 \text{ years old} \]
+
+Final answer: 8"
+41,fp16,200.0,200.0,1,True,False,180,2,"To solve this problem, we need to understand the relationship between Polly's throwing distance and the presence of the sapphire gemstone.
+
+1. When Polly does not hold the gemstone, she can throw the javelin for a distance of 400 feet.
+2. When Polly holds the gemstone, she can throw the javelin three times farther than when not holding the gemstone.
+
+First, calculate the throwing distance when Polly holds the gemstone:
+\[ \text{Distance with gemstone} = 400 \text{ feet} \times 3 = 1200 \text{ feet} \]
+
+Since the dragon's reach is 1000 feet, Polly can stand 200 feet outside of the dragon's reach and still hit the dragon with the javelin when she holds the gemstone.
+
+Final answer: 200 feet"
+42,fp16,26.0,26.0,1,True,False,177,2,"To solve this problem, we need to determine how many pieces of pie were taken by the guests. Let's break it down step by step:
+
+1. **Total number of pies baked**: 5
+2. **Pieces per pie**: 8
+3. **Total pieces of pie baked**: \( 5 \times 8 = 40 \)
+4. **Pieces remaining at the end**: 14
+
+Now, to find out how many pieces were taken by the guests, we subtract the remaining pieces from the total pieces:
+
+\[ \text{Pieces taken} = \text{Total pieces} - \text{Pieces remaining} \]
+\[ \text{Pieces taken} = 40 - 14 \]
+\[ \text{Pieces taken} = 26 \]
+
+Final answer: 26 pieces were taken by the guests."
+43,fp16,240.0,48.0,0,True,False,297,4,"To solve this, first calculate the total calories in the bag of chips:
+\[ \text{Total calories} = \text{Calories per serving} \times \text{Number of servings} \]
+\[ \text{Total calories} = 250 \times 5 = 1250 \text{ calories} \]
+
+Next, determine how many more calories you can consume:
+\[ \text{Remaining calories} = \text{Daily calorie target} - \text{Calories already consumed} \]
+\[ \text{Remaining calories} = 2000 - 1800 = 200 \text{ calories} \]
+
+Now, calculate how many servings you can eat with the remaining calories:
+\[ \text{Servings you can eat} = \frac{\text{Remaining calories}}{\text{Calories per serving}} \]
+\[ \text{Servings you can eat} = \frac{200}{250} = 0.8 \text{ servings} \]
+
+Finally, convert the servings into grams:
+\[ \text{Grams you can eat} = \text{Servings you can eat} \times \text{Weight per serving} \]
+\[ \text{Grams you can eat} = 0.8 \times 300 = 240 \text{ grams} \]
+
+Final answer: 240 grams"
+44,fp16,30.0,20.0,0,True,False,219,4,"To calculate Charlie's net profit, we need to follow these steps:
+
+1. Determine the cost of making 20 candles.
+2. Calculate the revenue from selling 20 candles.
+3. Subtract the cost from the revenue to find the net profit.
+
+Step 1: Cost of making 20 candles
+- Each candle requires 1 pound of beeswax and wicks.
+- For 20 candles, Charlie needs 20 pounds of beeswax and wicks.
+- The cost of supplies for 20 pounds is $10.00.
+
+Step 2: Revenue from selling 20 candles
+- Each candle is sold for $2.00.
+- For 20 candles, the revenue is 20 * $2.00 = $40.00.
+
+Step 3: Net profit
+- Net profit = Revenue - Cost
+- Net profit = $40.00 - $10.00 = $30.00.
+
+Final answer: $30.00"
+45,fp16,104.0,104.0,1,True,False,326,5,"To calculate the total number of hours Meredith spent writing articles in the three days, we need to follow these steps:
+
+1. Determine the number of articles written on Tuesday.
+2. Determine the number of articles written on Wednesday.
+3. Calculate the total number of articles written in the three days.
+4. Multiply the total number of articles by the average time it takes to write one article.
+
+Step 1: Number of articles written on Tuesday
+Meredith wrote 2/5 times more articles on Tuesday than on Monday. Since she wrote 5 articles on Monday, the number of articles on Tuesday is:
+\[ 5 \times \left(1 + \frac{2}{5}\right) = 5 \times \frac{7}{5} = 7 \]
+
+Step 2: Number of articles written on Wednesday
+On Wednesday, she wrote twice the number of articles she wrote on Tuesday. Since she wrote 7 articles on Tuesday, the number of articles on Wednesday is:
+\[ 7 \times 2 = 14 \]
+
+Step 3: Total number of articles written in the three days
+The total number of articles written in the three days is the sum of the articles written on Monday, Tuesday, and Wednesday:
+\[ 5 + 7 + 14 = 26 \]
+
+Step 4: Total time spent writing articles
+Since each article takes an average of 4 hours to research and write, the total time spent writing articles is:
+\[ 26 \times 4 = 104 \]
+
+Final answer: 104"
+46,fp16,277.0,163.0,0,True,False,255,4,"To solve this problem, let's break it down step by step:
+
+1. Candice initially had 80 post-it notes.
+2. She placed one post-it note on each of 220 cups of coffee, which means she used 220 post-it notes for the coffee.
+3. After placing the post-it notes on the coffee cups, she had 23 post-it notes remaining.
+
+Now, let's calculate the total number of post-it notes she had before purchasing the package:
+
+Total post-it notes before purchase = Initial post-it notes + Post-it notes used for coffee
+Total post-it notes before purchase = 80 + 220
+Total post-it notes before purchase = 300
+
+Since she had 23 post-it notes remaining after using them for the coffee cups, we can find out how many post-it notes were in the package she purchased by subtracting the remaining post-it notes from the total post-it notes before purchase:
+
+Post-it notes in the package = Total post-it notes before purchase - Remaining post-it notes
+Post-it notes in the package = 300 - 23
+Post-it notes in the package = 277
+
+Final answer: 277"
+47,fp16,800.0,800.0,1,True,False,237,6,"Let's break this down step by step:
+
+1. **Cost of Blue Ties:**
+   - John spent $200 on blue ties that cost $40 each.
+   - Number of blue ties = $200 / $40 = 5 ties.
+
+2. **Number of Red Ties:**
+   - John buys twice as many red ties as blue ties.
+   - Number of red ties = 2 * 5 = 10 ties.
+
+3. **Cost of Red Ties:**
+   - Red ties cost 50% more than blue ties.
+   - Cost of one blue tie = $40.
+   - Cost of one red tie = $40 + 50% of $40 = $40 + $20 = $60.
+   - Total cost of red ties = 10 ties * $60 = $600.
+
+4. **Total Cost of Ties:**
+   - Total cost = Cost of blue ties + Cost of red ties = $200 + $600 = $800.
+
+Final answer: $800"
+48,fp16,8.0,8.0,1,True,False,102,2,"To solve this problem, we need to convert the length of the wire from feet to inches because the pieces are given in inches. There are 12 inches in a foot.
+
+So, 4 feet = 4 * 12 inches = 48 inches.
+
+Now, we divide the total length of the wire by the length of each piece to find out how many pieces she obtained.
+
+48 inches / 6 inches per piece = 8 pieces.
+
+Final answer: 8 pieces."
+49,fp16,30.0,30.0,1,True,False,225,3,"To find the total number of unoccupied units in the building, we need to follow these steps:
+
+1. Calculate the total number of units in the building.
+2. Determine the number of units occupied.
+3. Subtract the number of occupied units from the total number of units to find the number of unoccupied units.
+
+Step 1: Calculate the total number of units in the building.
+Total units = Number of floors × Units per floor
+Total units = 15 floors × 8 units/floor
+Total units = 120 units
+
+Step 2: Determine the number of units occupied.
+Occupied units = Total units × Occupancy rate
+Occupied units = 120 units × 3/4
+Occupied units = 90 units
+
+Step 3: Subtract the number of occupied units from the total number of units to find the number of unoccupied units.
+Unoccupied units = Total units - Occupied units
+Unoccupied units = 120 units - 90 units
+Unoccupied units = 30 units
+
+Final answer: 30"
+50,fp16,294.0,294.0,1,True,False,209,3,"To calculate how much Lloyd makes on eggs per week, we need to follow these steps:
+
+1. Determine the number of eggs produced per day.
+2. Convert the daily egg production into dozens.
+3. Calculate the daily earnings.
+4. Multiply the daily earnings by the number of days in a week.
+
+Step 1: Number of eggs produced per day = 252 eggs
+
+Step 2: Convert daily egg production into dozens.
+1 dozen = 12 eggs
+Number of dozens per day = 252 eggs / 12 eggs/dozen = 21 dozens
+
+Step 3: Calculate the daily earnings.
+Price per dozen = $2
+Daily earnings = 21 dozens * $2/dozen = $42
+
+Step 4: Multiply the daily earnings by the number of days in a week.
+Number of days in a week = 7 days
+Weekly earnings = $42/day * 7 days/week = $294
+
+Final answer: $294"
+51,fp16,0.8,5.0,0,True,False,218,3,"To solve this problem, we need to calculate the time it takes for Tom to travel from 1 to 4 PM and then back to 1 at a rate of 6 mph.
+
+1. **Travel from 1 to 4 PM:**
+   - Distance: 3 miles (from 1 to 4 PM)
+   - Speed: 10 mph
+   - Time = Distance / Speed = 3 miles / 10 mph = 0.3 hours
+
+2. **Travel back from 4 PM to 1:**
+   - Distance: 3 miles (back to 1)
+   - Speed: 6 mph
+   - Time = Distance / Speed = 3 miles / 6 mph = 0.5 hours
+
+3. **Total time:**
+   - Total time = Time from 1 to 4 PM + Time from 4 PM to 1
+   - Total time = 0.3 hours + 0.5 hours = 0.8 hours
+
+Final answer: 0.8 hours"
+52,fp16,15.0,15.0,1,True,False,279,3,"To solve this problem, we need to determine how many toys Uriah needs to remove to reduce the weight of his book bag by 15 pounds.
+
+First, let's calculate the total weight of the comic books he removes:
+- Each comic book weighs 1/4 pound.
+- He removes 30 comic books.
+
+Total weight of comic books = 30 * (1/4) = 30/4 = 7.5 pounds.
+
+Now, we know that Uriah needs to remove a total of 15 pounds from his book bag. We subtract the weight of the comic books from this total to find out how much weight he needs to remove from the toys:
+- Total weight to remove = 15 pounds.
+- Weight of comic books = 7.5 pounds.
+
+Weight to remove from toys = 15 - 7.5 = 7.5 pounds.
+
+Since each toy weighs 1/2 pound, we can find the number of toys by dividing the weight to remove by the weight of each toy:
+- Weight of each toy = 1/2 pound.
+- Weight to remove from toys = 7.5 pounds.
+
+Number of toys to remove = 7.5 / (1/2) = 7.5 * 2 = 15 toys.
+
+Final answer: 15 toys."
+53,fp16,40.0,40.0,1,True,False,217,3,"To solve this problem, we need to calculate the revenue for both days and then find the difference.
+
+**Step 1: Calculate the revenue for Thursday.**
+
+- Truck tires: 6 tires * $60/tire = $360
+- Car tires: 4 tires * $40/tire = $160
+- Total revenue for Thursday = $360 + $160 = $520
+
+**Step 2: Calculate the revenue for Friday.**
+
+- Truck tires: 0 tires * $60/tire = $0
+- Car tires: 12 tires * $40/tire = $480
+- Total revenue for Friday = $0 + $480 = $480
+
+**Step 3: Find the difference in revenue between the two days.**
+
+- Difference in revenue = Total revenue for Thursday - Total revenue for Friday
+- Difference in revenue = $520 - $480 = $40
+
+**Final answer:** $40"
+54,fp16,40.0,40.0,1,True,False,258,3,"To solve this problem, we need to calculate the total number of kittens the Doubtfire family now has. Let's break it down step by step:
+
+1. **Patchy's Kittens**: The problem states that Patchy, the first cat, has had thrice the number of adopted kittens. Since 7 kittens have been adopted, Patchy has had \(3 \times 7 = 21\) kittens.
+
+2. **Trixie's Kittens**: Trixie, the other cat, has had 12 kittens.
+
+3. **Total Kittens**: To find the total number of kittens, we add the number of adopted kittens to the number of kittens Patchy and Trixie have had:
+   \[
+   \text{Total Kittens} = \text{Adopted Kittens} + \text{Patchy's Kittens} + \text{Trixie's Kittens}
+   \]
+   \[
+   \text{Total Kittens} = 7 + 21 + 12
+   \]
+   \[
+   \text{Total Kittens} = 40
+   \]
+
+Therefore, the Doubtfire family now has 40 kittens. Final answer: 40."
+55,fp16,14.0,14.0,1,True,False,182,2,"To solve this problem, we need to follow these steps:
+
+1. Determine how many lollipops Jean has left after eating 2.
+2. Calculate how many bags Jean can fill with the remaining lollipops, given that each bag contains 2 lollipops.
+
+Step 1: Jean starts with 30 lollipops and eats 2. So, the number of lollipops left is:
+\[ 30 - 2 = 28 \]
+
+Step 2: Jean wants to package 2 lollipops in one bag. To find out how many bags she can fill, we divide the number of lollipops left by the number of lollipops per bag:
+\[ 28 \div 2 = 14 \]
+
+So, Jean can fill 14 bags.
+
+Final answer: 14"
+56,fp16,3.0,3.0,1,True,False,145,2,"To determine how many times Peter can go to the movies, we first need to calculate the total cost for one movie and popcorn session. The cost for one movie and popcorn is:
+
+\[ \text{Cost per session} = \$7 (\text{movie}) + \$7 (\text{popcorn}) = \$14 \]
+
+Next, we need to find out how many sessions he can afford with his $42. We do this by dividing his total money by the cost per session:
+
+\[ \text{Number of sessions} = \frac{\$42}{\$14} = 3 \]
+
+Therefore, Peter can go to the movies 3 times this week.
+
+Final answer: 3"
+57,fp16,,83.0,0,False,False,295,2,"To solve this problem, we need to determine the maximum number of boxes that can be loaded onto the truck without exceeding the bridge's weight limit.
+
+1. **Calculate the total weight of the driver and the empty truck:**
+   \[
+   \text{Total weight of driver and truck} = 3755 \text{ pounds}
+   \]
+
+2. **Subtract the weight of the driver and the empty truck from the bridge's weight limit to find the remaining weight capacity:**
+   \[
+   \text{Remaining weight capacity} = 5000 \text{ pounds} - 3755 \text{ pounds} = 1245 \text{ pounds}
+   \]
+
+3. **Determine the weight of each box:**
+   \[
+   \text{Weight of each box} = 15 \text{ pounds}
+   \]
+
+4. **Calculate the maximum number of boxes that can be loaded onto the truck:**
+   \[
+   \text{Maximum number of boxes} = \frac{\text{Remaining weight capacity}}{\text{Weight of each box}} = \frac{1245 \text{ pounds}}{15 \text{ pounds/box}} = 83 \text{ boxes}
+   \]
+
+Therefore, the maximum number of boxes which can be loaded onto the truck while not exceeding the bridge's weight limit is 83."
+58,fp16,57.0,57.0,1,True,False,229,3,"To find the final price of Stephen's groceries, we need to account for the delivery fee, tip, and the 25% fee added by the delivery vendor.
+
+1. First, let's calculate the delivery fee and the 25% fee:
+   - Delivery fee: $3.00
+   - 25% fee: $40.00 * 25% = $10.00
+
+2. Now, let's add these fees to the original bill:
+   - Original bill: $40.00
+   - Delivery fee: $3.00
+   - 25% fee: $10.00
+   - Total fees: $3.00 + $10.00 = $13.00
+
+3. Finally, add the tip to the total:
+   - Tip: $4.00
+   - Total: $40.00 + $13.00 + $4.00 = $57.00
+
+Final answer: $57.00"
+59,fp16,,187.0,0,False,False,133,2,"To find the total number of raspberries, we need to add the number of fruit in the clusters to the number of individual fruit.
+
+First, calculate the total number of fruit in the clusters:
+\[ 6 \text{ clusters} \times 20 \text{ fruit per cluster} = 120 \text{ fruit} \]
+
+Next, add the number of individual fruit:
+\[ 120 \text{ fruit} + 67 \text{ individual fruit} = 187 \text{ fruit} \]
+
+Therefore, the total number of raspberries is:
+\[ \boxed{187} \]"
+60,fp16,3.0,17.0,0,True,False,130,3,"To find the number of good oranges, we first need to determine the total number of unripe and sour oranges. We know that 20% of the oranges are unripe, which means there are 20 oranges that are unripe. Additionally, there are 2 sour oranges. Therefore, the total number of unripe and sour oranges is 20 + 2 = 22 oranges.
+
+Since the basket contains 25 oranges in total, and 22 of them are unripe and sour, the number of good oranges is 25 - 22 = 3 oranges.
+
+Final answer: 3"
+61,fp16,1430.0,1430.0,1,True,False,198,3,"To find out how much Janet paid in total, we need to add up all the costs:
+
+1. Material cost: $500
+2. Construction cost: $800
+3. Insurance cost: 10% of the total cost before insurance
+
+First, calculate the total cost before insurance:
+Total cost before insurance = Material cost + Construction cost
+Total cost before insurance = $500 + $800 = $1300
+
+Next, calculate the insurance cost:
+Insurance cost = 10% of $1300
+Insurance cost = 0.10 * $1300 = $130
+
+Finally, add all the costs together to get the total amount paid:
+Total amount paid = Material cost + Construction cost + Insurance cost
+Total amount paid = $500 + $800 + $130 = $1430
+
+Final answer: $1430"
+62,fp16,50000.0,25000.0,0,True,False,224,3,"To calculate Marcy's annual pension after 30 years, we need to consider the following:
+
+1. For the first 20 years, she receives an annual pension of $50,000.
+2. After 20 years, she becomes entitled to 5% of the value of the pension per year.
+
+Let's calculate the value of the pension after 20 years:
+
+Value of pension after 20 years = Annual pension * Number of years
+Value of pension after 20 years = $50,000 * 20
+Value of pension after 20 years = $1,000,000
+
+Now, we calculate 5% of this value:
+
+Annual pension after 30 years = 5% of Value of pension after 20 years
+Annual pension after 30 years = 0.05 * $1,000,000
+Annual pension after 30 years = $50,000
+
+Final answer: $50,000/year"
+63,fp16,1596.0,1596.0,1,True,False,340,6,"To calculate the total amount Aleena paid for the streaming service by the end of the year, we need to break down the problem into two parts: the initial amount charged for the first half of the year and the amount charged for the second half of the year.
+
+1. **Initial amount for the first half of the year:**
+   - The streaming service charges $140 per month.
+   - There are 6 months in the first half of the year.
+   - Therefore, the initial amount is \( 140 \times 6 = 840 \) dollars.
+
+2. **Amount charged for the second half of the year:**
+   - The streaming company charges 10% less than the initial amount.
+   - 10% of $140 is \( 140 \times 0.10 = 14 \) dollars.
+   - Therefore, the amount charged for the second half of the year is \( 140 - 14 = 126 \) dollars per month.
+   - There are 6 months in the second half of the year.
+   - Therefore, the total amount for the second half of the year is \( 126 \times 6 = 756 \) dollars.
+
+3. **Total amount paid by the end of the year:**
+   - The total amount is the sum of the initial amount and the amount for the second half of the year.
+   - Therefore, the total amount is \( 840 + 756 = 1596 \) dollars.
+
+Final answer: 1596"
+64,fp16,300.0,300.0,1,True,False,202,2,"To determine how many miles Sophia can drive on a single tank of gas, we need to calculate the car's fuel efficiency. We know that Sophia has traveled 100 miles on 4 gallons of gas. Therefore, her fuel efficiency is:
+
+\[ \text{Fuel Efficiency} = \frac{\text{Distance Traveled}}{\text{Gallons of Gas Used}} = \frac{100 \text{ miles}}{4 \text{ gallons}} = 25 \text{ miles per gallon} \]
+
+Now, we can calculate how many miles she can drive on a full tank of 12 gallons:
+
+\[ \text{Miles on Full Tank} = \text{Fuel Efficiency} \times \text{Gallons of Gas in Tank} = 25 \text{ miles per gallon} \times 12 \text{ gallons} = 300 \text{ miles} \]
+
+Final answer: 300 miles"
+65,fp16,36.0,36.0,1,True,False,236,4,"To solve this problem, we need to break it down into smaller steps:
+
+1. Calculate the time Jim spends reading each time he goes to bed:
+   - Jim reads for half as long as he watches TV.
+   - He watches TV for 2 hours.
+   - Therefore, he reads for 2 hours / 2 = 1 hour.
+
+2. Calculate the total time Jim spends on TV and reading each time he goes to bed:
+   - He watches TV for 2 hours.
+   - He reads for 1 hour.
+   - Therefore, he spends 2 hours + 1 hour = 3 hours each time.
+
+3. Calculate the total time Jim spends on TV and reading in one week:
+   - He goes to bed and reads 3 times a week.
+   - Therefore, he spends 3 hours * 3 times = 9 hours each week.
+
+4. Calculate the total time Jim spends on TV and reading in 4 weeks:
+   - He spends 9 hours each week.
+   - Therefore, he spends 9 hours * 4 weeks = 36 hours in 4 weeks.
+
+Final answer: 36"
+66,fp16,48.0,48.0,1,True,False,196,5,"To solve this problem, we need to calculate the total number of people sent by all the schools.
+
+1. Each school has 2 teams (girls' and boys') and each team has 5 players.
+   - Girls' team: 5 players
+   - Boys' team: 5 players
+   - Total players per school: 5 + 5 = 10 players
+
+2. Each school also has 2 coaches.
+   - Total coaches per school: 2 coaches
+
+3. There are 4 schools in total.
+   - Total players: 4 schools * 10 players/school = 40 players
+   - Total coaches: 4 schools * 2 coaches/school = 8 coaches
+
+4. To find the total number of people, we add the total players and total coaches.
+   - Total people: 40 players + 8 coaches = 48 people
+
+Final answer: 48"
+67,fp16,595.0,595.0,1,True,False,227,3,"To find the total number of gems in the chest, we need to calculate the number of each type of gem and then sum them up.
+
+1. The number of diamonds is given as 175.
+2. The number of rubies is 35 fewer than the number of diamonds, so we subtract 35 from the number of diamonds:
+   \[
+   \text{Number of rubies} = 175 - 35 = 140
+   \]
+3. The number of emeralds is twice the number of rubies, so we multiply the number of rubies by 2:
+   \[
+   \text{Number of emeralds} = 140 \times 2 = 280
+   \]
+
+Now, we sum up the number of diamonds, rubies, and emeralds to find the total number of gems:
+\[
+\text{Total number of gems} = 175 + 140 + 280 = 595
+\]
+
+Final answer: 595"
+68,fp16,36.0,36.0,1,True,False,156,3,"Step 1: Determine the number of boys at the school.
+Since there are twice as many boys as girls, and there are 60 girls, the number of boys is 2 * 60 = 120 boys.
+
+Step 2: Calculate the total number of students.
+The total number of students is the sum of the number of boys and girls, which is 120 boys + 60 girls = 180 students.
+
+Step 3: Determine the number of teachers.
+Since there are 5 students for every teacher, the number of teachers is the total number of students divided by 5, which is 180 students / 5 students per teacher = 36 teachers.
+
+Final answer: 36"
+69,fp16,60.0,60.0,1,True,False,174,2,"To find out how much money Bailey started with, we need to calculate the total amount of money she received from her weekly allowance and then subtract that from the total amount she had at the end of the 8 weeks.
+
+1. Calculate the total amount of money Bailey received from her weekly allowance:
+   - Bailey receives $5 per week.
+   - She receives this allowance for 8 weeks.
+   - Total allowance = $5/week * 8 weeks = $40.
+
+2. Subtract the total allowance from the total amount she had at the end of the 8 weeks:
+   - Bailey had a total of $100 at the end of the 8 weeks.
+   - Total allowance = $40.
+   - Amount Bailey started with = $100 - $40 = $60.
+
+Final answer: $60"
+70,fp16,7425.0,7425.0,1,True,False,260,4,"To calculate the total amount of money Judy makes in one week, we need to follow these steps:
+
+1. Calculate the total number of classes Judy teaches in a week.
+2. Calculate the total number of students she teaches in a week.
+3. Calculate the total amount of money she makes in a week.
+
+Step 1: Calculate the total number of classes Judy teaches in a week.
+- She teaches 5 classes every day from Monday to Friday, which is 5 days.
+- She teaches 8 classes on Saturday.
+- Total classes in a week = (5 days * 5 classes/day) + 8 classes = 25 + 8 = 33 classes.
+
+Step 2: Calculate the total number of students she teaches in a week.
+- Each class has 15 students.
+- Total students in a week = 33 classes * 15 students/class = 495 students.
+
+Step 3: Calculate the total amount of money she makes in a week.
+- She charges $15.00 per student.
+- Total money in a week = 495 students * $15.00/student = $7,425.00.
+
+Final answer: $7,425.00"
+71,fp16,60.0,60.0,1,True,False,128,2,"To find the total number of instructions Kelian has to read, we start by calculating the number of instructions in the second recipe. Since the second recipe has twice as many instructions as the first one, we multiply the number of instructions in the first recipe by 2.
+
+First recipe: 20 instructions
+Second recipe: 20 instructions * 2 = 40 instructions
+
+Now, we add the number of instructions from both recipes to find the total:
+
+Total instructions = First recipe instructions + Second recipe instructions
+Total instructions = 20 + 40 = 60 instructions
+
+Final answer: 60"
+72,fp16,221.0,221.0,1,True,False,190,3,"To find out how much money Tommy raises, we need to calculate the total amount from selling brownies and cheesecakes separately and then add them together.
+
+1. Calculate the total amount from selling brownies:
+   - Tommy sells 43 brownies at $3 each.
+   - Total from brownies = 43 brownies * $3/brownie = $129.
+
+2. Calculate the total amount from selling cheesecakes:
+   - Tommy sells 23 slices of cheesecake at $4 each.
+   - Total from cheesecakes = 23 slices * $4/slice = $92.
+
+3. Add the total amounts from brownies and cheesecakes to find the total money raised:
+   - Total money raised = $129 (from brownies) + $92 (from cheesecakes) = $221.
+
+Final answer: $221."
+73,fp16,255.0,255.0,1,True,False,238,4,"To calculate the total amount Shiela will pay, we need to consider the cost of the cell phones, the interest on each phone, and the total number of months.
+
+1. Cost of one cell phone: $150
+2. Interest rate: 2% per unit
+3. Number of cell phones: 5
+4. Number of months: 3
+
+First, calculate the total cost of the cell phones:
+\[ \text{Total cost of cell phones} = 5 \times 150 = 750 \]
+
+Next, calculate the total interest:
+\[ \text{Total interest} = 750 \times 0.02 = 15 \]
+
+Now, add the total cost of the cell phones and the total interest to get the total amount:
+\[ \text{Total amount} = 750 + 15 = 765 \]
+
+Finally, divide the total amount by the number of months to find the monthly payment:
+\[ \text{Monthly payment} = \frac{765}{3} = 255 \]
+
+Final answer: 255"
+74,fp16,88.0,88.0,1,True,False,254,7,"To solve this problem, we need to round the prices of the flowers to the nearest dollar and then calculate the total revenue from selling the specified number of pots.
+
+1. **Round the prices to the nearest dollar:**
+   - Marigolds: $2.74 rounds to $3.00
+   - Petunias: $1.87 rounds to $2.00
+   - Begonias: $2.12 rounds to $2.00
+
+2. **Calculate the revenue from each type of flower:**
+   - Revenue from marigolds: 12 pots * $3.00 per pot = $36.00
+   - Revenue from petunias: 9 pots * $2.00 per pot = $18.00
+   - Revenue from begonias: 17 pots * $2.00 per pot = $34.00
+
+3. **Sum up the revenues to get the total amount Artie will make:**
+   $36.00 + $18.00 + $34.00 = $88.00
+
+Final answer: $88.00"
+75,fp16,7.5,60.0,0,True,False,299,5,"To find the average square footage of a level in Luke's 4-level sandcastle, we first need to determine the square footage of each level. Given that each level has half the square footage of the level below it, and the top level has 16 square feet, we can work backwards to find the square footage of each level.
+
+1. The top level (Level 4) has 16 square feet.
+2. The second level (Level 3) will have half of 16 square feet, which is 8 square feet.
+3. The third level (Level 2) will have half of 8 square feet, which is 4 square feet.
+4. The fourth level (Level 1) will have half of 4 square feet, which is 2 square feet.
+
+Now, to find the average square footage of a level, we sum the square footage of all levels and divide by the number of levels:
+
+\[
+\text{Average square footage} = \frac{\text{Sum of square footage of all levels}}{\text{Number of levels}}
+\]
+
+\[
+\text{Average square footage} = \frac{16 + 8 + 4 + 2}{4}
+\]
+
+\[
+\text{Average square footage} = \frac{30}{4}
+\]
+
+\[
+\text{Average square footage} = 7.5
+\]
+
+Final answer: 7.5"
+76,fp16,5.0,5.0,1,True,False,324,5,"To solve this problem, we need to break it down into two parts: the first 180 days and the remaining days of the puppy's life.
+
+1. **First 180 days:**
+   - The puppy eats 1 cup of dog food every day for the first 180 days.
+   - Total cups of dog food needed for the first 180 days = 1 cup/day * 180 days = 180 cups.
+
+2. **Remaining days:**
+   - The puppy will eat 2 cups of dog food every day for the rest of its life.
+   - The puppy's life expectancy is not specified, but we can assume it will live for 365 days (a typical year).
+   - Total cups of dog food needed for the remaining days = 2 cups/day * (365 days - 180 days) = 2 cups/day * 185 days = 370 cups.
+
+3. **Total cups of dog food needed for the first year:**
+   - Total cups of dog food needed = 180 cups (first 180 days) + 370 cups (remaining days) = 550 cups.
+
+4. **Number of bags of dog food:**
+   - Each bag contains 110 cups.
+   - Number of bags needed = Total cups of dog food needed / Cups per bag = 550 cups / 110 cups/bag = 5 bags.
+
+Final answer: 5 bags."
+77,fp16,100.0,100.0,1,True,False,283,3,"To solve this problem, we need to determine the amount of laundry each person does and then find the difference between Raymond's and David's laundry.
+
+1. **Determine the amount of laundry Sarah does:**
+   Sarah does 400 pounds of laundry.
+
+2. **Determine the amount of laundry David does:**
+   Since Sarah does 4 times as much laundry as David, we can calculate David's laundry as follows:
+   \[
+   \text{David's laundry} = \frac{\text{Sarah's laundry}}{4} = \frac{400}{4} = 100 \text{ pounds}
+   \]
+
+3. **Determine the amount of laundry Raymond does:**
+   Raymond does half as much laundry as Sarah, so:
+   \[
+   \text{Raymond's laundry} = \frac{\text{Sarah's laundry}}{2} = \frac{400}{2} = 200 \text{ pounds}
+   \]
+
+4. **Calculate the difference in the amount of laundry between Raymond and David:**
+   \[
+   \text{Difference} = \text{Raymond's laundry} - \text{David's laundry} = 200 - 100 = 100 \text{ pounds}
+   \]
+
+Final answer: 100 pounds"
+78,fp16,6.0,6.0,1,True,False,214,5,"To solve this problem, we need to calculate the cost of buying 18 flowers at each price and then find the difference.
+
+First, let's calculate the cost of buying 18 flowers at the package of 3 flowers for $2.50:
+
+18 flowers / 3 flowers per package = 6 packages
+6 packages * $2.50 per package = $15.00
+
+Now, let's calculate the cost of buying 18 flowers at the package of 2 flowers for $1:
+
+18 flowers / 2 flowers per package = 9 packages
+9 packages * $1 per package = $9.00
+
+Finally, let's find the difference in cost:
+
+$15.00 (cost at $2.50 per package) - $9.00 (cost at $1 per package) = $6.00
+
+Therefore, Vincent saves $6.00 by buying 18 flowers at the better price.
+
+Final answer: $6.00"
+79,fp16,70.0,70.0,1,True,False,134,2,"To calculate the final cost of grooming the dog, we need to apply the 30% discount to the original price of $100.
+
+Step 1: Calculate the discount amount.
+Discount amount = Original price × Discount rate
+Discount amount = $100 × 30%
+Discount amount = $100 × 0.30
+Discount amount = $30
+
+Step 2: Subtract the discount amount from the original price to get the final cost.
+Final cost = Original price - Discount amount
+Final cost = $100 - $30
+Final cost = $70
+
+Final answer: $70"
+80,fp16,14.0,10.0,0,True,False,228,4,"To solve this problem, let's break it down step by step:
+
+1. First, we need to find out how much water the two girls got together. Since each girl got 1/6 of the 24 liters, we calculate:
+   \[
+   \frac{1}{6} \times 24 = 4 \text{ liters}
+   \]
+   So, the two girls together got 4 liters of water.
+
+2. Next, we add the 6 liters that the boy got to the 4 liters that the girls got:
+   \[
+   4 + 6 = 10 \text{ liters}
+   \]
+   So, a total of 10 liters of water was taken by the two girls and the boy.
+
+3. Finally, we subtract the total amount of water taken from the original amount of water to find out how much is left:
+   \[
+   24 - 10 = 14 \text{ liters}
+   \]
+   So, there are 14 liters of water left.
+
+Final answer: 14 liters"
+81,fp16,17.0,17.0,1,True,False,141,3,"Let's solve this step by step:
+
+1. Charlie starts with 10 stickers.
+2. He buys 21 more stickers, so now he has 10 + 21 = 31 stickers.
+3. He gets 23 more stickers for his birthday, so now he has 31 + 23 = 54 stickers.
+4. He gives 9 stickers to his sister, so now he has 54 - 9 = 45 stickers.
+5. He uses 28 stickers to decorate a greeting card, so now he has 45 - 28 = 17 stickers left.
+
+Final answer: 17"
+82,fp16,623.0,623.0,1,True,False,241,2,"To find the combined weights of Grace and Alex, we first need to calculate Alex's weight. 
+
+1. Grace's weight is given as 125 pounds.
+2. Alex's weight is 2 pounds less than 4 times what Grace weighs. So, we calculate 4 times Grace's weight and then subtract 2 pounds.
+
+Let's calculate Alex's weight:
+
+\[ \text{Alex's weight} = 4 \times \text{Grace's weight} - 2 \]
+\[ \text{Alex's weight} = 4 \times 125 - 2 \]
+\[ \text{Alex's weight} = 500 - 2 \]
+\[ \text{Alex's weight} = 498 \text{ pounds} \]
+
+Now, to find their combined weights:
+
+\[ \text{Combined weight} = \text{Grace's weight} + \text{Alex's weight} \]
+\[ \text{Combined weight} = 125 + 498 \]
+\[ \text{Combined weight} = 623 \text{ pounds} \]
+
+Final answer: 623 pounds"
+83,fp16,600.0,600.0,1,True,False,110,2,"To find the total number of thorns, we need to multiply the number of rose bushes by the number of roses per bush and then multiply that result by the number of thorns per rose.
+
+1. First, calculate the total number of roses:
+   3 rose bushes * 25 roses per bush = 75 roses
+
+2. Then, calculate the total number of thorns:
+   75 roses * 8 thorns per rose = 600 thorns
+
+Final answer: 600 thorns"
+84,fp16,15.0,15.0,1,True,False,190,6,"Let's denote the number of games they lost as L. Since they won 8 more games than they lost, the number of games they won can be represented as L + 8.
+
+The total number of games played is the sum of the games won and lost, which is given as 22. Therefore, we can write the equation:
+
+L + (L + 8) = 22
+
+Now, let's solve for L:
+
+2L + 8 = 22
+2L = 22 - 8
+2L = 14
+L = 14 / 2
+L = 7
+
+So, they lost 7 games. Now, to find out how many they won, we add 8 to the number of games they lost:
+
+Wins = L + 8
+Wins = 7 + 8
+Wins = 15
+
+Final answer: 15"
+85,fp16,44.0,44.0,1,True,False,250,3,"To determine the total number of quilt blocks Gene has, we need to follow these steps:
+
+1. Calculate the total number of vacations Gene has been on.
+2. Determine the number of quilt blocks from each vacation.
+3. Calculate the total number of quilt blocks.
+
+Step 1: Calculate the total number of vacations.
+Gene has been on four vacations a year and has been vacationing since he was 23 years old. He is now 34 years old. Therefore, the number of years he has been vacationing is:
+\[ 34 - 23 = 11 \text{ years} \]
+
+Since he goes on four vacations a year, the total number of vacations is:
+\[ 11 \text{ years} \times 4 \text{ vacations/year} = 44 \text{ vacations} \]
+
+Step 2: Determine the number of quilt blocks from each vacation.
+Each vacation is represented by one quilt block.
+
+Step 3: Calculate the total number of quilt blocks.
+Since each of the 44 vacations is represented by one quilt block, the total number of quilt blocks is:
+\[ 44 \text{ quilt blocks} \]
+
+Final answer: 44"
+86,fp16,22.0,22.0,1,True,False,140,3,"To solve this problem, we need to calculate the total number of times the alarm rang throughout the day.
+
+1. The first time the alarm rang, it rang 4 times.
+2. The second time the alarm rang, it rang for three times as long as the first time, which is \(3 \times 4 = 12\) times.
+3. The third time the alarm rang, it rang for half as long as the second time, which is \(12 / 2 = 6\) times.
+
+Now, we add up all the times the alarm rang:
+\[4 + 12 + 6 = 22\]
+
+Final answer: 22"
+87,fp16,,9360.0,0,False,False,220,4,"To calculate Sylvie's annual salary after three more years of service, we need to follow these steps:
+
+1. **Initial Salary**: Sylvie's initial salary is $600.
+2. **Annual Increase**: The company increases the salary by 10% of the initial salary every year.
+3. **Salary After 5 Years**: After 5 years, the salary will be:
+   \[
+   600 + 0.10 \times 600 = 600 \times 1.10 = 660
+   \]
+4. **Salary After 8 Years**: After another 3 years (making it 8 years total), the salary will increase by 10% of $660:
+   \[
+   660 + 0.10 \times 660 = 660 \times 1.10 = 726
+   \]
+
+Therefore, Sylvie's annual salary after three more years of service will be $726."
+88,fp16,8000.0,8000.0,1,True,False,183,4,"Let's denote the number of copies Harald sold as \( H \). According to the problem, Marilyn's first record sold 10 times as many copies as Harald's, so Marilyn sold \( 10H \) copies. The total number of copies sold by both is 88,000. Therefore, we can set up the following equation:
+
+\[ H + 10H = 88,000 \]
+
+Combining like terms, we get:
+
+\[ 11H = 88,000 \]
+
+To find \( H \), we divide both sides by 11:
+
+\[ H = \frac{88,000}{11} \]
+
+\[ H = 8,000 \]
+
+So, Harald sold 8,000 copies.
+
+Final answer: 8,000"
+89,fp16,18.0,24.0,0,True,False,145,2,"Step 1: Calculate the number of guests who will actually show up.
+Since 1/4 of the invited guests don't show up, 3/4 will show up.
+Number of guests who will show up = 3/4 * 16 = 12 guests.
+
+Step 2: Calculate the number of gift bags needed.
+Christina needs 0.75 gift bags per guest.
+Number of gift bags needed = 0.75 * 12 = 9 gift bags.
+
+Step 3: Calculate the total cost of the gift bags.
+Each gift bag costs $2.
+Total cost = 9 * $2 = $18.
+
+Final answer: $18"
+90,fp16,225.0,225.0,1,True,False,210,4,"To determine how many pounds of potato salad Ted needs to bring, we'll calculate the total amount required for both adults and children.
+
+1. **Adults' potato salad:**
+   - Each adult eats 10 lbs.
+   - There are 20 adults.
+   - Total for adults = 10 lbs/adult * 20 adults = 200 lbs.
+
+2. **Children's potato salad:**
+   - Each child eats half as much as an adult, which is 10 lbs / 2 = 5 lbs.
+   - There are 5 children.
+   - Total for children = 5 lbs/child * 5 children = 25 lbs.
+
+3. **Total potato salad needed:**
+   - Total for adults + Total for children = 200 lbs + 25 lbs = 225 lbs.
+
+Therefore, Ted needs to bring 225 pounds of potato salad to the picnic to feed everyone. Final answer: 225 lbs."
+91,fp16,28.0,28.0,1,True,False,121,3,"Let's break it down step by step:
+
+1. Cindy has 4 pets.
+2. Marcia has 2 more pets than Cindy, so Marcia has 4 + 2 = 6 pets.
+3. Jan has three times the number of pets as Marcia, so Jan has 6 * 3 = 18 pets.
+4. To find the total number of pets, we add up all the pets: 4 (Cindy) + 6 (Marcia) + 18 (Jan) = 28 pets.
+
+Final answer: 28"
+92,fp16,4.0,4.0,1,True,False,256,3,"Let's denote the ages of the kids as follows:
+- Amy's age: A
+- Jackson's age: J
+- Corey's age: C
+- James's age: 10 (given)
+
+From the problem, we have the following relationships:
+1. Amy is 5 years older than Jackson: A = J + 5
+2. Amy is 2 years younger than Corey: A = C - 2
+3. James is 10 and is 1 year younger than Corey: 10 = C - 1
+
+First, let's solve for Corey's age using the third relationship:
+\[ C - 1 = 10 \]
+\[ C = 11 \]
+
+Now, we know Corey's age is 11. Using this in the second relationship:
+\[ A = C - 2 \]
+\[ A = 11 - 2 \]
+\[ A = 9 \]
+
+Finally, using the first relationship to find Jackson's age:
+\[ A = J + 5 \]
+\[ 9 = J + 5 \]
+\[ J = 9 - 5 \]
+\[ J = 4 \]
+
+So, Jackson is 4 years old.
+
+Final answer: 4"
+93,fp16,36.0,36.0,1,True,False,280,3,"To solve this problem, we need to follow these steps:
+
+1. Determine how long it used to take Lee to run the 400-meter hurdles.
+2. Calculate the new time it takes for Gerald to run the 400-meter hurdles after his diet improvement.
+3. Find the difference between Lee's original time and Gerald's new time to determine how much faster Gerald is now.
+
+Step 1: Determine Lee's original time.
+Lee used to be able to run the 400-meter hurdles two seconds faster than Gerald. If Lee runs the 400-meter hurdles in 38 seconds, then Gerald's original time is:
+\[ 38 + 2 = 40 \text{ seconds} \]
+
+Step 2: Calculate Gerald's new time.
+Gerald's diet improved his speed by 10%. This means his new time is 90% of his original time. So, we calculate:
+\[ 40 \times 0.9 = 36 \text{ seconds} \]
+
+Step 3: Find the difference between Lee's original time and Gerald's new time.
+The difference is:
+\[ 40 - 36 = 4 \text{ seconds} \]
+
+Therefore, Gerald can now run the 400-meter hurdles in 36 seconds.
+
+Final answer: 36"
+94,fp16,348.0,348.0,1,True,False,138,4,"Let's break it down step by step:
+
+1. We know there are 60 dogs.
+2. There are two cats for every dog, so the number of cats is 2 * 60 = 120.
+3. The number of rabbits is twelve less than the combined number of dogs and cats. So, the number of rabbits is 60 + 120 - 12 = 168.
+4. The total number of pets is the sum of dogs, cats, and rabbits, which is 60 + 120 + 168 = 348.
+
+Final answer: 348"
+95,fp16,40.0,40.0,1,True,False,286,4,"To solve this problem, we need to follow these steps:
+
+1. Calculate the number of boys in Grade 5.
+2. Calculate the number of girls in Grade 5.
+3. Determine how many of these girls are in the girl scout.
+4. Subtract the number of girls in the girl scout from the total number of girls to find the number of girls not in the girl scout.
+
+Step 1: Calculate the number of boys.
+2/5 of 200 students are boys.
+\[ \text{Number of boys} = \frac{2}{5} \times 200 = 80 \]
+
+Step 2: Calculate the number of girls.
+The rest of the students are girls.
+\[ \text{Number of girls} = 200 - 80 = 120 \]
+
+Step 3: Determine how many of these girls are in the girl scout.
+2/3 of the girls are in the girl scout.
+\[ \text{Number of girls in the girl scout} = \frac{2}{3} \times 120 = 80 \]
+
+Step 4: Subtract the number of girls in the girl scout from the total number of girls.
+\[ \text{Number of girls not in the girl scout} = 120 - 80 = 40 \]
+
+Final answer: 40"
+96,fp16,3.0,3.0,1,True,False,132,2,"To find out how many more hours Harry slept than James, we first need to calculate how many hours James slept. Since James slept 2/3 of what Harry slept, we can calculate this as follows:
+
+James's sleep = Harry's sleep * (2/3)
+James's sleep = 9 hours * (2/3)
+James's sleep = 6 hours
+
+Now, to find out how many more hours Harry slept than James, we subtract James's sleep from Harry's sleep:
+
+Difference = Harry's sleep - James's sleep
+Difference = 9 hours - 6 hours
+Difference = 3 hours
+
+Final answer: 3"
+97,fp16,,12.0,0,False,False,258,3,"To solve this problem, we need to follow these steps:
+
+1. Determine the volume of tomatoes used to make 32 ounces of sauce.
+2. Calculate the number of tomatoes used based on the volume of tomatoes.
+
+Step 1: Since the tomatoes lose half their volume when cooked into sauce, we need to find out how many cans of tomatoes were used to make 32 ounces of sauce. If 32 ounces is half the volume of the tomatoes, then the original volume of tomatoes used was 64 ounces.
+
+Step 2: Each can of tomatoes contains 16 ounces. To find out how many cans were used, we divide the total volume of tomatoes by the volume of one can:
+\[ \text{Number of cans} = \frac{64 \text{ ounces}}{16 \text{ ounces/can}} = 4 \text{ cans} \]
+
+Step 3: Since each can contains 3 tomatoes, we multiply the number of cans by the number of tomatoes per can:
+\[ \text{Total tomatoes} = 4 \text{ cans} \times 3 \text{ tomatoes/can} = 12 \text{ tomatoes} \]
+
+Final answer: Freda used 12 tomatoes."
+98,fp16,30.0,5.0,0,True,False,212,2,"To solve this problem, let's break it down step by step:
+
+1. Initially, there are 30 cars on the motorway.
+2. 5 cars take an exit, so the number of cars left is 30 - 5 = 25 cars.
+3. In the first 15 minutes, 15 more cars drive through the traffic jam.
+4. In the remaining 15 minutes, 20 more cars drive through the traffic jam.
+5. The total number of cars that drive through the traffic jam is the sum of the cars that drive through in the first 15 minutes and the cars that drive through in the remaining 15 minutes: 15 + 20 = 35 cars.
+6. The number of cars that drive through the traffic jam in the first 15 minutes is the total number of cars that drive through minus the number of cars that take an exit: 35 - 5 = 30 cars.
+
+Final answer: 30"
+99,fp16,58.0,58.0,1,True,False,185,4,"Let's break this down step by step:
+
+1. Mary starts with 18 new potted plants.
+2. She already has 2 potted plants on each of the 40 window ledges.
+   - Total potted plants she already has: 2 * 40 = 80
+3. Adding the new potted plants to her existing ones:
+   - Total potted plants: 18 + 80 = 98
+4. She plans to give 1 potted plant from each of the 40 window ledges to friends and family.
+   - Total potted plants she will give away: 1 * 40 = 40
+5. Subtracting the potted plants she gives away from her total:
+   - Potted plants remaining: 98 - 40 = 58
+
+Final answer: 58"
