@@ -19,11 +19,12 @@ It builds on Li et al., *Evaluating Quantized Large Language Models* (ICML 2024,
 | Experiment | What it measures | Status |
 |---|---|---|
 | E0 | Baseline sanity check (FP16, 100 problems, manual check of the grader) | **Done** |
-| E1 | Accuracy per variant, paired tests, answer flips | Waiting for the three full generation runs |
-| E2 | Accuracy loss by number of reasoning steps | Waiting for the full runs |
-| E3 | Peak memory, latency, throughput | Needs a separate benchmark script (not yet written) |
-| E4 | No-answer, truncation, repetition, output length | Waiting for the full runs |
-| E5 | LLM judge vs exact match | Needs `src/judge.py` (not yet written) |
+| Full generation | FP16, 8-bit and NF4 on all 1,319 GSM8K test problems, exact-match graded | **Done** (see "Full-run results") |
+| E1 | Accuracy per variant, paired tests, answer flips | Raw accuracies done; Wilson CIs, McNemar with Holm correction, bootstrap and flip list pending (`src/analysis.py`) |
+| E2 | Accuracy loss by number of reasoning steps | Pending (`src/analysis.py`) |
+| E3 | Peak memory, latency, throughput | Pending: needs a separate benchmark script (`src/benchmark_latency.py`) |
+| E4 | No-answer, truncation, repetition, output length | Partly done: no-answer and truncation rates are in the grading summaries; repetition and length analysis pending (`src/analysis_e4.py`) |
+| E5 | LLM judge vs exact match | Pending (`src/judge.py`, `src/analysis_e5.py`) |
 | E6 | Manual error analysis of flipped problems | After E1 and E5 |
 | E7 (optional) | Accuracy per GB with a larger 4-bit model | Not planned |
 
@@ -40,7 +41,7 @@ All variants load the non-quantized layers (embeddings, norms, head) in float16,
 
 ### Data
 
-GSM8K test split (1,319 problems), loaded from `openai/gsm8k` and converted to `data/gsm8k_clean.jsonl` with these fields: `problem_id`, `question`, `reference_solution`, `reference_answer` (the number after `####`, commas removed), and `reasoning_step_count` (non-empty lines in the reference solution).
+GSM8K test split (1,319 problems), loaded from `openai/gsm8k` and converted to `data/gsm8k_clean.jsonl` with these fields: `problem_id`, `question`, `reference_solution`, `reference_answer` (the number after `####`, commas removed), and `reasoning_step_count` (non-empty lines in the reference solution). The 100-problem pilot file `data/gsm8k_pilot100.jsonl` holds the first 100 problems.
 
 ### Frozen configuration
 
@@ -71,7 +72,7 @@ Problem:
 
 ```
 .
-├── LLM_Judge.ipynb          # Colab notebook: setup, data prep, pilot runs, grading
+├── LLM_Judge.ipynb          # Colab notebook: setup, data prep, E0 pilot, full runs, grading
 ├── README.md
 ├── requirements.txt
 ├── src/
@@ -82,10 +83,17 @@ Problem:
 │   ├── extract_answers.py   # strict final-answer extractor (+ self-test)
 │   ├── grading.py           # exact-match grading and summary
 │   ├── prepare_data.py      # planned (data prep currently lives in the notebook)
+│   ├── benchmark_latency.py # planned (E3)
 │   ├── judge.py             # planned (E5)
-│   └── analysis.py          # planned (E1, E2, E4 statistics)
-├── data/                    # created by the notebook (gsm8k_clean.jsonl, pilot files)
-└── results/                 # generation outputs, graded CSVs, metrics
+│   ├── analysis.py          # planned (E1, E2 statistics)
+│   ├── analysis_e4.py       # planned (E4)
+│   └── analysis_e5.py       # planned (E5 statistics)
+├── data/                    # gsm8k_clean.jsonl (1,319 problems), gsm8k_pilot100.jsonl
+└── results/
+    ├── pilot/               # E0: pilot100_fp16_{results.jsonl, metrics.csv, graded.csv, graded_manual20.csv}
+    ├── fp16/                # full_fp16_{results.jsonl, gpu_metrics.csv, graded.csv}
+    ├── int8/                # full_int8_{results.jsonl, gpu_metrics.csv, graded.csv}
+    └── nf4/                 # full_nf4_{results.jsonl, gpu_metrics.csv, graded.csv}
 ```
 
 ## How to run
@@ -94,29 +102,40 @@ Problem:
 git clone https://github.com/Ramprasath-Meganathan/Evaluating-Quantized-LM-Using-LLM-Judge.git
 cd Evaluating-Quantized-LM-Using-LLM-Judge
 pip install -r requirements.txt
+mkdir -p results/pilot results/fp16 results/int8 results/nf4
 ```
 
-1. **Create the dataset.** Run the "Prepare the Dataset" cell of `LLM_Judge.ipynb`. It writes `data/gsm8k_clean.jsonl`.
-2. **Create the 100-problem pilot file** (optional):
-   ```bash
-   head -n 100 data/gsm8k_clean.jsonl > data/gsm8k_pilot100.jsonl
-   ```
-3. **Generate** (one fresh process per precision; use `fp16`, `int8` or `nf4`):
+1. **Create the dataset.** Run the "Prepare the Dataset" cell of `LLM_Judge.ipynb`. It writes `data/gsm8k_clean.jsonl`, and the next cell writes the 100-problem pilot file `data/gsm8k_pilot100.jsonl`.
+2. **E0 pilot** (FP16, 100 problems):
    ```bash
    python src/run_generation.py \
      --precision fp16 \
      --input data/gsm8k_pilot100.jsonl \
-     --output results/pilot100_fp16_results.jsonl \
-     --metrics results/pilot100_fp16_metrics.csv
-   ```
-4. **Grade:**
-   ```bash
+     --output results/pilot/pilot100_fp16_results.jsonl \
+     --metrics results/pilot/pilot100_fp16_metrics.csv
+
    python src/grading.py \
-     --results results/pilot100_fp16_results.jsonl \
+     --results results/pilot/pilot100_fp16_results.jsonl \
      --reference data/gsm8k_clean.jsonl \
      --show-none \
-     --out results/pilot100_fp16_graded.csv
+     --out results/pilot/pilot100_fp16_graded.csv
    ```
+3. **Full runs.** One fresh process per precision (`fp16`, `int8` or `nf4`; shown for `fp16`, replace the name in all three paths for the others):
+   ```bash
+   python src/run_generation.py \
+     --precision fp16 \
+     --input data/gsm8k_clean.jsonl \
+     --output results/fp16/full_fp16_results.jsonl \
+     --metrics results/fp16/full_fp16_gpu_metrics.csv
+   ```
+4. **Grade each full run** (check that the row count is 1319 first, with `wc -l`):
+   ```bash
+   python src/grading.py \
+     --results results/fp16/full_fp16_results.jsonl \
+     --reference data/gsm8k_clean.jsonl \
+     --out results/fp16/full_fp16_graded.csv
+   ```
+   Add `--show-none` to print the end of every response with no extractable answer. On a full run this is about 130 to 160 rows, so it is off by default here.
 5. **Check the extractor:** `python src/extract_answers.py` runs its built-in test cases.
 
 **Notes on re-running.** `run_generation.py` appends to the output file and skips any `problem_id` already in it, so an interrupted run resumes where it stopped. To redo a run with different settings, use a new output file name, since the old file would make every problem look finished. The metrics CSV also appends one row per run. Batches that fail are logged to `results/failed_batches.jsonl`, and a CUDA out-of-memory error stops the run.
@@ -127,7 +146,7 @@ pip install -r requirements.txt
 
 **Graded results** (`.csv`): `problem_id`, `precision`, `prediction`, `reference`, `correct` (0/1), `has_answer`, `truncated`, `output_tokens`, `reasoning_step_count`, `response`.
 
-**Run metrics** (`.csv`): peak GPU memory, total and per-problem generation time, total output tokens and tokens per second for the run. These come from batched accuracy runs and are not the E3 measurements.
+**Run metrics** (`.csv`): peak GPU memory, total and per-problem generation time, total output tokens and tokens per second for the run. These come from batch-32 accuracy runs and are not the E3 measurements.
 
 ## E0 results (FP16, first 100 test problems)
 
@@ -142,11 +161,25 @@ pip install -r requirements.txt
 
 - Of the 5 unparseable responses, 4 contained the correct number in the wrong format, so a lenient extractor would score 81%. The strict 77% is the reported figure, and the difference is analyzed in E4.
 - In the hand-check, four references looked wrong (problem ids 8, 12, 44, 98). On review, three are model errors and one (id 12) has ambiguous wording. No reference was changed.
+- The first 100 problems turned out easier than the full set (77% here vs 66.4% on all 1,319), so **E0 is a pipeline check, not the FP16 result**. Use the full-run table below for results.
 - Published accuracy used for comparison: **TODO** (value and source).
-- Hand-check rows were chosen by: **TODO** (describe how they were picked). The annotated file is `results/pilot100_fp16_graded_manual20.numbers`.
+- Hand-check rows were chosen by: **TODO** (describe how they were picked). The annotated file is `results/pilot/pilot100_fp16_graded_manual20.csv`.
 - Code freeze: commit **TODO** (`git log -1 --format=%h -- src/`).
 
 **Changes made during E0.** The first prompt asked for "your computed numerical result," and the model often wrote a sentence after "Final answer:". A heuristic extractor tuned on the pilot problems scored 73% on those responses, while the strict extractor scored 43%. The prompt was rewritten to ask for the number only, and the strict extractor was kept. The prompt in the proposal (section 7.4) is the earlier wording. The pass criteria for E0 were written after the first pilot results, so they are not pre-registered.
+
+## Full-run results (all 1,319 problems, exact match)
+
+| Variant | Accuracy | No final answer | Truncated | Mean output tokens |
+|---|---|---|---|---|
+| FP16 | 66.4% | 9.9% | 0.2% | 219.0 |
+| 8-bit (LLM.int8()) | 64.9% | 11.6% | 0.5% | 215.2 |
+| 4-bit (NF4) | 57.2% | 12.1% | 0.5% | 190.1 |
+
+Source: the grading summaries in `results/<variant>/full_<variant>_graded.csv`. These are raw rates only. Confidence intervals, paired significance tests and the flip analysis come from E1.
+
+- **No final answer is about 10 to 12% for every variant, roughly double the E0 rate.** Many of these are responses that wrote words after "Final answer:", which the strict extractor rejects, so part of each accuracy gap is formatting rather than reasoning. E4 separates the two.
+- **Speed and memory are not E3 results.** The `*_gpu_metrics.csv` files come from batch-32 accuracy runs and are only a rough preview.
 
 ## Reproducibility
 
@@ -160,6 +193,7 @@ pip install -r requirements.txt
 - LLM.int8() and NF4 differ from the quantizers in the reference study, and Qwen2.5 is not among its models.
 - The 100 pilot problems are part of the final 1,319, so prompt and extractor choices were made while seeing them.
 - GSM8K labels may contain a small number of errors. They affect all variants equally.
+- The strict extractor counts a response with words after "Final answer:" as wrong, so accuracy reflects instruction-following as well as reasoning.
 - The judge is a single small model and may not represent other judges.
 
 ## References
@@ -171,5 +205,3 @@ pip install -r requirements.txt
 - L. Zheng et al. *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.* 2023.
 - Qwen Team. *Qwen2.5* (`Qwen/Qwen2.5-1.5B-Instruct`). 2024.
 - Microsoft. *Phi-3.5-mini-instruct.* 2024.
-
-**Code reuse.** The course requires citing any open-source code the repository reuses. **TODO:** list anything adapted from other projects here (for example the reference study's code, LM Evaluation Harness or FastChat, if used).
