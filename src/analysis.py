@@ -1,7 +1,7 @@
-"""E1: accuracy per variant, paired tests and answer flips.
+"""E1 and E2: accuracy per variant, paired tests, answer flips, and accuracy by reasoning steps.
 
 Reads results/<variant>/full_<variant>_graded.csv for fp16, int8 and nf4 and writes
-e1_summary.csv, e1_pairs.csv and flipped_ids.csv to results/.
+e1_summary.csv, e1_pairs.csv, flipped_ids.csv, e2_by_steps.csv and e2_trend.csv to results/.
 
 Usage:  python src/analysis.py
 """
@@ -12,7 +12,24 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.stats import binomtest
+from scipy.stats import binomtest, norm
+
+def fit_logit(x, y):
+    # one-predictor logistic regression, Newton's method
+    X = np.column_stack([np.ones(len(x)), x])
+    beta = np.zeros(2)
+    for _ in range(100):
+        mu = 1 / (1 + np.exp(-X @ beta))
+        w = mu * (1 - mu)
+        step = np.linalg.solve(X.T @ (X * w[:, None]), X.T @ (y - mu))
+        beta = beta + step
+        if np.abs(step).max() < 1e-10:
+            break
+    mu = 1 / (1 + np.exp(-X @ beta))
+    w = mu * (1 - mu)
+    cov = np.linalg.inv(X.T @ (X * w[:, None]))
+    return beta, cov
+
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--results-dir", default="results")
@@ -125,9 +142,53 @@ flipped.insert(0, "lost_in_int8", lost_int8[flipped.index].astype(int))
 flipped.insert(1, "lost_in_nf4", lost_nf4[flipped.index].astype(int))
 flipped = flipped.reset_index()
 
+# E2: accuracy by number of reasoning steps (groups 2, 3, 4, 5+)
+steps = wide["reasoning_step_count"].clip(2, 5)
+print("problems with fewer than 2 steps:", int((wide["reasoning_step_count"] < 2).sum()))
+
+rows = []
+for g, label in [(2, "2"), (3, "3"), (4, "4"), (5, "5+")]:
+    sub = wide[steps == g]
+    for v in variants:
+        k = int(sub[f"correct_{v}"].sum())
+        low, high = binomtest(k, len(sub)).proportion_ci(method="wilson")
+        rows.append({
+            "steps": label,
+            "variant": v,
+            "n": len(sub),
+            "correct": k,
+            "accuracy_pct": 100 * k / len(sub),
+            "wilson_low_pct": 100 * low,
+            "wilson_high_pct": 100 * high,
+        })
+by_steps = pd.DataFrame(rows)
+
+# drop compared with fp16 in the same group
+base = by_steps[by_steps["variant"] == "fp16"].set_index("steps")["accuracy_pct"]
+by_steps["drop_vs_fp16_points"] = by_steps["steps"].map(base) - by_steps["accuracy_pct"]
+
+# among the problems fp16 solved, does nf4 fail more often as the step count goes up?
+solved = wide[wide["correct_fp16"] == 1]
+x = steps[solved.index].to_numpy().astype(float)
+y = (solved["correct_nf4"] == 0).to_numpy().astype(float)
+beta, cov = fit_logit(x, y)
+se = np.sqrt(cov[1, 1])
+trend = pd.DataFrame([{
+    "variant": "nf4",
+    "problems_fp16_solved": len(solved),
+    "nf4_lost": int(y.sum()),
+    "slope_log_odds_per_step": beta[1],
+    "odds_ratio_per_step": np.exp(beta[1]),
+    "or_ci_low": np.exp(beta[1] - 1.96 * se),
+    "or_ci_high": np.exp(beta[1] + 1.96 * se),
+    "p_value": 2 * norm.sf(abs(beta[1] / se)),
+}])
+
 summary.to_csv(out_dir / "e1_summary.csv", index=False)
 pairs.to_csv(out_dir / "e1_pairs.csv", index=False)
 flipped.to_csv(out_dir / "flipped_ids.csv", index=False)
+by_steps.to_csv(out_dir / "e2_by_steps.csv", index=False)
+trend.to_csv(out_dir / "e2_trend.csv", index=False)
 
 pd.set_option("display.width", 200)
 pd.set_option("display.max_columns", None)
@@ -139,4 +200,8 @@ print()
 print("Flipped (fp16 right, quantized wrong):", len(flipped))
 print("  lost in int8:", int(flipped["lost_in_int8"].sum()))
 print("  lost in nf4 :", int(flipped["lost_in_nf4"].sum()))
+print()
+print(by_steps.round(2).to_string(index=False))
+print()
+print(trend.round(4).to_string(index=False))
 print("Saved to", out_dir)
