@@ -1,0 +1,2 @@
+variant,problems_fp16_solved,nf4_lost,slope_log_odds_per_step,odds_ratio_per_step,or_ci_low,or_ci_high,p_value
+nf4,876,236,0.18356984165568152,1.2014988771522706,1.047991953216368,1.3774910650483991,0.008485013692958836
