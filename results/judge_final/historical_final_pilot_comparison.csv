@@ -1,0 +1,5 @@
+judge,valid,total,coverage_pct,agreement_pct,sensitivity_pct,specificity_pct,common_n,common_agreement_pct
+original_verdict,10,10,100.0,70.0,100.0,40.0,7,57.14285714285714
+phi_reasoning,9,10,90.0,66.66666666666667,100.0,25.0,7,57.14285714285714
+deepseek_reasoning,7,10,70.0,57.142857142857146,100.0,0.0,7,57.14285714285714
+gemini,10,10,100.0,70.0,100.0,40.0,7,71.42857142857143

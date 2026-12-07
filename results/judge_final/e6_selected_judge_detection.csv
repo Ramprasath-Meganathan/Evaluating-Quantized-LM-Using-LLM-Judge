@@ -1,0 +1,5 @@
+judge,n,mathematical_errors,detected,missed,unresolved_math_errors,detection_rate_pct,formatting_only,formatting_correctly_accepted,annotation_status
+phi,50,40,12,28,0,30.0,9,9,AI-assisted draft reused; human verification pending
+gpt_oss,50,40,39,1,0,97.5,9,9,AI-assisted draft reused; human verification pending
+hybrid_consensus,50,40,12,1,27,30.0,9,9,AI-assisted draft reused; human verification pending
+hybrid_cascade,50,40,39,1,0,97.5,9,9,AI-assisted draft reused; human verification pending

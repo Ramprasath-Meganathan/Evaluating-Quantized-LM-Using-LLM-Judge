@@ -1,0 +1,6 @@
+proposal_error_category,CORRECT,INCORRECT
+calculation,0,9
+copying_missing_conditions,1,8
+format_extraction,9,0
+other,1,0
+reasoning_logic,0,22

@@ -1,0 +1,2 @@
+parallel_api_calls,simulated_cascade_api_calls,simulated_calls_saved,simulated_api_saving_pct,cascade_matches_gpt_count,pilot_total_tokens,mean_api_seconds_excluding_throttle
+100,89,11,11,100,66420,0.6816651964187622

@@ -1,0 +1,5 @@
+judge,total,valid,unresolved,coverage_pct,agreement_pct,sensitivity_pct,specificity_pct,kappa,true_positives,true_negatives,false_positives,false_negatives,correct_classification_all_pct,false_acceptance_all_negatives_pct,unresolved_correct,unresolved_incorrect,common_n,common_agreement_pct
+phi,100,99,1,99.0,61.61616161616162,100.0,22.448979591836736,0.2262443438914028,50,11,38,0,61.0,76.0,0,1,74,79.72972972972973
+gpt_oss,100,100,0,100.0,83.0,96.0,70.0,0.6599999999999999,48,35,15,2,83.0,30.0,0,0,74,79.72972972972973
+hybrid_consensus,100,74,26,74.0,79.72972972972973,100.0,42.30769230769231,0.48753462603878117,48,11,15,0,59.0,30.0,2,24,74,79.72972972972973
+hybrid_cascade,100,100,0,100.0,83.0,96.0,70.0,0.6599999999999999,48,35,15,2,83.0,30.0,0,0,74,79.72972972972973

@@ -1,0 +1,5 @@
+judge,mathematical_errors,total_missed,total_detected,unresolved,plausible_count,plausible_missed,plausible_share_of_all_errors_pct,plausible_share_of_all_misses_pct,plausible_miss_rate_pct,other_miss_rate_pct,miss_rate_difference_pp,annotation_status
+phi,40,28,12,0,27,16,67.5,57.142857142857146,59.25925925925926,91.66666666666667,-32.40740740740741,AI-assisted exploratory review; independent human annotation skipped due to timeline; interrater agreement not measured
+gpt_oss,40,1,39,0,27,0,67.5,0.0,0.0,0.0,0.0,AI-assisted exploratory review; independent human annotation skipped due to timeline; interrater agreement not measured
+hybrid_consensus,40,1,12,27,27,0,67.5,0.0,0.0,0.0,0.0,AI-assisted exploratory review; independent human annotation skipped due to timeline; interrater agreement not measured
+hybrid_cascade,40,1,39,0,27,0,67.5,0.0,0.0,0.0,0.0,AI-assisted exploratory review; independent human annotation skipped due to timeline; interrater agreement not measured

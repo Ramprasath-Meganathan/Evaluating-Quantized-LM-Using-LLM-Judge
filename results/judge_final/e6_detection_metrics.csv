@@ -1,0 +1,2 @@
+sample_size,ambiguous_cases,unclear_mathematical_correctness,mathematically_correct_non_format_cases,mathematical_errors,formatting_only_failures,invalid_on_mathematical_errors,mathematical_errors_detected,mathematical_errors_missed,detection_rate_pct,miss_rate_pct,formatting_failures_correctly_accepted,annotation_status
+50,1,0,0,40,9,0,12,28,30.0,70.0,9,AI-assisted draft reused; human verification pending

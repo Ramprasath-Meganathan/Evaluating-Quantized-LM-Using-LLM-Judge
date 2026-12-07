@@ -1,0 +1,4 @@
+precision,total,evaluated,valid,invalid,not_evaluated,checkpoint_coverage_pct
+fp16,1319,90,90,0,1229,6.823351023502654
+int8,1319,78,78,0,1241,5.913570887035633
+nf4,1319,161,161,0,1158,12.206216830932524

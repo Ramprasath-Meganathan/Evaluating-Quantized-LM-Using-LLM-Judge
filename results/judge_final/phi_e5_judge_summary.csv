@@ -1,0 +1,4 @@
+precision,CORRECT,INCORRECT,INVALID,Total,Judge-Estimated Accuracy (%)
+fp16,1232,87,0,1319,93.4
+int8,1215,104,0,1319,92.12
+nf4,1166,150,3,1319,88.4

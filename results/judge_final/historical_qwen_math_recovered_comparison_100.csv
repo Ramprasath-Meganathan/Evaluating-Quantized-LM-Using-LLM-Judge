@@ -1,0 +1,3 @@
+judge,total,valid,invalid,coverage_pct,agreement_pct,sensitivity_pct,specificity_pct,kappa,false_positives,false_negatives,common_n,common_agreement_pct
+original_verdict,100,99,1,99.0,61.61616161616162,100.0,22.448979591836736,0.2262443438914028,38,0,68,67.64705882352942
+recovered_verdict,100,68,32,68.0,70.58823529411765,100.0,25.925925925925927,0.29679420889348496,20,0,68,70.58823529411765

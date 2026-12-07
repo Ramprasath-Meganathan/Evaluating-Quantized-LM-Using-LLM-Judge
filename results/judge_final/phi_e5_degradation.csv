@@ -1,0 +1,2 @@
+actual_gap_pp,judge_gap_pp,signed_gap_error_pp,absolute_gap_error_pp,flipped_problems,detected_problems,invalid_on_flipped,detection_rate_pct,gap_error_below_2pp,detection_at_least_70pct
+9.173616376042446,5.003790750568612,-4.169825625473834,4.169825625473834,236,50,2,21.1864406779661,False,False

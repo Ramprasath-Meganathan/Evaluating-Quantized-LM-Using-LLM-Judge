@@ -205,3 +205,24 @@ Source: the grading summaries in `results/<variant>/full_<variant>_graded.csv`. 
 - L. Zheng et al. *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.* 2023.
 - Qwen Team. *Qwen2.5* (`Qwen/Qwen2.5-1.5B-Instruct`). 2024.
 - Microsoft. *Phi-3.5-mini-instruct.* 2024.
+
+
+## E4–E6: Behavioral Analysis and LLM Judge Evaluation
+
+- E4: Behavioral analysis across all 3,957 responses.
+- E5: Full-dataset evaluation using Phi-3.5-mini.
+- E6: Exploratory error analysis, including H3 and H5.
+- Alternative judges: Reasoning Phi, DeepSeek, Qwen Math,
+  Gemini and GPT-OSS-120B.
+- Supplementary hybrid consensus and cascade experiments.
+- GPT-OSS full-dataset evaluation was limited by API quotas.
+- Independent human annotation and interrater agreement
+  were not conducted due to timeline constraints.
+
+### Experiment Resources
+
+- [Final Notebook](LLM_Judge_Final_Submission.ipynb)
+- [Experimental Results](results/judge_final/submission_results.md)
+- [Judge Comparison](results/judge_final/judge_selection_history.csv)
+- [H5 Analysis](results/judge_final/e6_h5_conclusion.md)
+- [All Result Files](results/judge_final/)

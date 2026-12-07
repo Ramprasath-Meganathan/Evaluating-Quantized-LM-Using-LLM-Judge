@@ -1,0 +1,6 @@
+error_category,count,share_pct,annotation_status
+reasoning_logic,22,44.0,AI-assisted exploratory review; independent human annotation skipped due to timeline; interrater agreement not measured
+format_extraction,9,18.0,AI-assisted exploratory review; independent human annotation skipped due to timeline; interrater agreement not measured
+copying_missing_conditions,9,18.0,AI-assisted exploratory review; independent human annotation skipped due to timeline; interrater agreement not measured
+calculation,9,18.0,AI-assisted exploratory review; independent human annotation skipped due to timeline; interrater agreement not measured
+other,1,2.0,AI-assisted exploratory review; independent human annotation skipped due to timeline; interrater agreement not measured

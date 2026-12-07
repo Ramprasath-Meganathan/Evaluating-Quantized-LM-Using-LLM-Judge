@@ -1,0 +1,4 @@
+judge,total,valid,invalid,coverage_pct,agreement_pct,sensitivity_pct,specificity_pct,cohen_kappa,false_positives,false_negatives
+original_verdict,10,10,0,100.0,70.0,100.0,40.0,0.4,3,0
+phi_reasoning,10,9,1,90.0,66.66666666666667,100.0,25.0,0.2702702702702702,3,0
+deepseek_reasoning,10,7,3,70.0,57.142857142857146,100.0,0.0,0.0,3,0

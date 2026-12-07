@@ -1,0 +1,3 @@
+judge,total,valid,unresolved,coverage_pct,agreement_pct,sensitivity_pct,specificity_pct,kappa,true_positives,true_negatives,false_positives,false_negatives,correct_classification_all_pct,false_acceptance_all_negatives_pct,unresolved_correct,unresolved_incorrect
+phi,10,10,0,100.0,70.0,100.0,40.0,0.4,5,2,3,0,70.0,60.0,0,0
+gemini,10,10,0,100.0,70.0,100.0,40.0,0.4,5,2,3,0,70.0,60.0,0,0

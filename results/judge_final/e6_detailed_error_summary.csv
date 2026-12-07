@@ -1,0 +1,7 @@
+error_type,count,percentage
+logical_error,17,34.0
+formatting_error,9,18.0
+missing_step,9,18.0
+arithmetic_error,9,18.0
+misinterpretation,5,10.0
+ambiguous,1,2.0

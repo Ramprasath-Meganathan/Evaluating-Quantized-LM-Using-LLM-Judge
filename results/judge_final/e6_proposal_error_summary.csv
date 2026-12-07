@@ -1,0 +1,6 @@
+error_category,count,percentage
+reasoning_logic,22,44.0
+format_extraction,9,18.0
+copying_missing_conditions,9,18.0
+calculation,9,18.0
+other,1,2.0
