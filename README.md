@@ -20,12 +20,12 @@ It builds on Li et al., *Evaluating Quantized Large Language Models* (ICML 2024,
 |---|---|---|
 | E0 | Baseline sanity check (FP16, 100 problems, manual check of the grader) | **Done** |
 | Full generation | FP16, 8-bit and NF4 on all 1,319 GSM8K test problems, exact-match graded | **Done** (see "Full-run results") |
-| E1 | Accuracy per variant, paired tests, answer flips | Raw accuracies done; Wilson CIs, McNemar with Holm correction, bootstrap and flip list pending (`src/analysis.py`) |
-| E2 | Accuracy loss by number of reasoning steps | Pending (`src/analysis.py`) |
-| E3 | Peak memory, latency, throughput | Pending: needs a separate benchmark script (`src/benchmark_latency.py`) |
-| E4 | No-answer, truncation, repetition, output length | Partly done: no-answer and truncation rates are in the grading summaries; repetition and length analysis pending (`src/analysis_e4.py`) |
-| E5 | LLM judge vs exact match | Pending (`src/judge.py`, `src/analysis_e5.py`) |
-| E6 | Manual error analysis of flipped problems | After E1 and E5 |
+| E1 | Accuracy per variant, paired tests, answer flips | **Done** (`src/analysis.py`) |
+| E2 | Accuracy loss by number of reasoning steps | **Done** (`src/analysis.py`) |
+| E3 | Weight memory, peak memory, latency, throughput | **Done** (`src/benchmark_latency.py`) |
+| E4 | No-answer, truncation, repetition, output length | Done by Asneem (`src/analysis_e4.py`); results to be added below |
+| E5 | LLM judge vs exact match | Done by Asneem (`src/judge.py`, `src/analysis_e5.py`); results to be added below |
+| E6 | Manual error analysis of flipped problems | In progress (Asneem), uses `results/flipped_ids.csv` |
 | E7 (optional) | Accuracy per GB with a larger 4-bit model | Not planned |
 
 ## Setup
@@ -35,7 +35,7 @@ It builds on Li et al., *Evaluating Quantized Large Language Models* (ICML 2024,
 | Role | Model | Precision |
 |---|---|---|
 | Tested model | `Qwen/Qwen2.5-1.5B-Instruct` | FP16, 8-bit (LLM.int8()), 4-bit (NF4, double quantization, FP16 compute) |
-| Judge (planned) | `microsoft/Phi-3.5-mini-instruct` | FP16, run after generation so the two never share the GPU |
+| Judge | `microsoft/Phi-3.5-mini-instruct` | FP16, run after generation so the two never share the GPU |
 
 All variants load the non-quantized layers (embeddings, norms, head) in float16, so precision of the linear-layer weights is the only intended difference.
 
@@ -83,17 +83,20 @@ Problem:
 │   ├── extract_answers.py   # strict final-answer extractor (+ self-test)
 │   ├── grading.py           # exact-match grading and summary
 │   ├── prepare_data.py      # planned (data prep currently lives in the notebook)
-│   ├── benchmark_latency.py # planned (E3)
-│   ├── judge.py             # planned (E5)
-│   ├── analysis.py          # planned (E1, E2 statistics)
-│   ├── analysis_e4.py       # planned (E4)
-│   └── analysis_e5.py       # planned (E5 statistics)
+│   ├── benchmark_latency.py # E3: memory and latency, one precision per process
+│   ├── judge.py             # E5: Phi-3.5-mini judge
+│   ├── analysis.py          # E1 and E2 statistics
+│   ├── analysis_e4.py       # E4
+│   └── analysis_e5.py       # E5 statistics
 ├── data/                    # gsm8k_clean.jsonl (1,319 problems), gsm8k_pilot100.jsonl
 └── results/
     ├── pilot/               # E0: pilot100_fp16_{results.jsonl, metrics.csv, graded.csv, graded_manual20.csv}
     ├── fp16/                # full_fp16_{results.jsonl, gpu_metrics.csv, graded.csv}
     ├── int8/                # full_int8_{results.jsonl, gpu_metrics.csv, graded.csv}
-    └── nf4/                 # full_nf4_{results.jsonl, gpu_metrics.csv, graded.csv}
+    ├── nf4/                 # full_nf4_{results.jsonl, gpu_metrics.csv, graded.csv}
+    ├── e1_summary.csv, e1_pairs.csv, flipped_ids.csv     # E1
+    ├── e2_by_steps.csv, e2_trend.csv                     # E2
+    └── e3_{fp16,int8,nf4}.csv (+ _raw.csv)               # E3
 ```
 
 ## How to run
@@ -136,7 +139,19 @@ mkdir -p results/pilot results/fp16 results/int8 results/nf4
      --out results/fp16/full_fp16_graded.csv
    ```
    Add `--show-none` to print the end of every response with no extractable answer. On a full run this is about 130 to 160 rows, so it is off by default here.
-5. **Check the extractor:** `python src/extract_answers.py` runs its built-in test cases.
+5. **E1 and E2** (CPU only, reads the three graded files):
+   ```bash
+   python src/analysis.py
+   ```
+   Options: `--bootstrap 10000`, `--seed 42`, `--threshold-points 3.0`.
+6. **E3 latency and memory.** One fresh process per precision, so memory numbers do not mix:
+   ```bash
+   python src/benchmark_latency.py --precision fp16
+   python src/benchmark_latency.py --precision int8
+   python src/benchmark_latency.py --precision nf4
+   ```
+   It uses batch sizes 1 and 32, exactly 128 new tokens (`min_new_tokens=max_new_tokens=128`), 2 warm-up calls and 5 timed repeats with `torch.cuda.synchronize()` around each call. `bitsandbytes` must be installed in the session for `int8` and `nf4`.
+7. **Check the extractor:** `python src/extract_answers.py` runs its built-in test cases.
 
 **Notes on re-running.** `run_generation.py` appends to the output file and skips any `problem_id` already in it, so an interrupted run resumes where it stopped. To redo a run with different settings, use a new output file name, since the old file would make every problem look finished. The metrics CSV also appends one row per run. Batches that fail are logged to `results/failed_batches.jsonl`, and a CUDA out-of-memory error stops the run.
 
@@ -176,10 +191,47 @@ mkdir -p results/pilot results/fp16 results/int8 results/nf4
 | 8-bit (LLM.int8()) | 64.9% | 11.6% | 0.5% | 215.2 |
 | 4-bit (NF4) | 57.2% | 12.1% | 0.5% | 190.1 |
 
-Source: the grading summaries in `results/<variant>/full_<variant>_graded.csv`. These are raw rates only. Confidence intervals, paired significance tests and the flip analysis come from E1.
+Source: the grading summaries in `results/<variant>/full_<variant>_graded.csv`. These are the raw rates; tests and intervals are in the E1 section.
 
 - **No final answer is about 10 to 12% for every variant, roughly double the E0 rate.** Many of these are responses that wrote words after "Final answer:", which the strict extractor rejects, so part of each accuracy gap is formatting rather than reasoning. E4 separates the two.
 - **Speed and memory are not E3 results.** The `*_gpu_metrics.csv` files come from batch-32 accuracy runs and are only a rough preview.
+
+## E1 results (accuracy and paired tests)
+
+Paired tests use the same 1,319 problems for every variant. McNemar is the exact test with Holm correction across the three comparisons. A drop counts as practically meaningful when it is at least 3 points and Holm p < 0.05.
+
+| Comparison | Drop (points) | Meets 3-point rule | Note |
+|---|---|---|---|
+| FP16 to NF4 | 9.2 | Yes | Holm p < 0.001 |
+| FP16 to 8-bit | 1.5 | No | p = 0.198, not significant; 218 discordant problems, flips go both ways |
+
+- The thresholds and the decision rule were written after the aggregate accuracies were seen, so they are not pre-registered.
+- Wilson CIs, bootstrap CIs and the per-pair flip counts are in `results/e1_summary.csv` and `results/e1_pairs.csv`. **TODO:** copy the CI columns into this table.
+- Problems FP16 solved but a quantized variant missed are listed in `results/flipped_ids.csv` and feed E6.
+- Part of each gap is formatting: the strict extractor scores a correct number inside a sentence as wrong. E4 separates this from reasoning errors.
+
+## E2 results (loss by reasoning steps)
+
+Problems are grouped by the number of lines in the reference solution (2, 3, 4, 5 or more). A logistic regression over the problems FP16 solved tests whether NF4 loses more as steps increase (5+ coded as 5).
+
+- NF4 loss grows with steps: odds ratio **1.20 per step**, p = 0.0085.
+- The per-group drops in `results/e2_by_steps.csv` are not monotone and have wide intervals, so the trend is modest evidence, not a clean staircase.
+
+## E3 results (memory and speed, Tesla T4)
+
+| Variant | Weight memory |
+|---|---|
+| FP16 | 2,944 MB |
+| 8-bit | 1,702 MB |
+| NF4 | 1,100 MB |
+
+- On this T4, 8-bit generation is about 4x slower than FP16, and NF4 is about 1.3 to 1.6x slower. Quantization saved memory but not time on this setup. The likely cause is dequantization overhead, which this project did not test.
+- **TODO:** paste the full table from `results/e3_{fp16,int8,nf4}.csv` (latency mean and std, ms per token, tokens per second, peak memory for batch sizes 1 and 32). Check that `latency_std_s` is small against the mean.
+- The batch-32 memory and speed in the `*_gpu_metrics.csv` accuracy runs are not E3 numbers.
+
+## E4 to E6 results
+
+**TODO (Asneem):** E4 table (no-answer, truncation, repetition, output length), E5 results (judge sensitivity, specificity, Cohen's kappa against exact match), and the E6 error-category counts from `results/e6_error_analysis.csv`.
 
 ## Reproducibility
 
@@ -205,24 +257,3 @@ Source: the grading summaries in `results/<variant>/full_<variant>_graded.csv`. 
 - L. Zheng et al. *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena.* 2023.
 - Qwen Team. *Qwen2.5* (`Qwen/Qwen2.5-1.5B-Instruct`). 2024.
 - Microsoft. *Phi-3.5-mini-instruct.* 2024.
-
-
-## E4–E6: Behavioral Analysis and LLM Judge Evaluation
-
-- E4: Behavioral analysis across all 3,957 responses.
-- E5: Full-dataset evaluation using Phi-3.5-mini.
-- E6: Exploratory error analysis, including H3 and H5.
-- Alternative judges: Reasoning Phi, DeepSeek, Qwen Math,
-  Gemini and GPT-OSS-120B.
-- Supplementary hybrid consensus and cascade experiments.
-- GPT-OSS full-dataset evaluation was limited by API quotas.
-- Independent human annotation and interrater agreement
-  were not conducted due to timeline constraints.
-
-### Experiment Resources
-
-- [Final Notebook](LLM_Judge_Final_Submission.ipynb)
-- [Experimental Results](results/judge_final/submission_results.md)
-- [Judge Comparison](results/judge_final/judge_selection_history.csv)
-- [H5 Analysis](results/judge_final/e6_h5_conclusion.md)
-- [All Result Files](results/judge_final/)
