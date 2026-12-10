@@ -1,31 +1,42 @@
-# E4–E7 submission results
+# E4 to E7 results
 
-## Scope
-E4 recomputed behavioral metrics for all 3,957 generated responses. The main E5 experiment uses Phi-3.5-mini FP16 for all 3,957 responses. E6 uses a fixed random sample of 50 FP16-correct/NF4-incorrect cases (seed 42); annotation status: AI-assisted exploratory review; independent human annotation skipped due to timeline; interrater agreement not measured.
+## What was run
+E4 looks at output behavior for all 3,957 responses (1,319 per variant). E5 runs the Phi-3.5-mini judge (FP16) on all 3,957 responses. E6 is a random sample (seed 42) of 50 problems that FP16 got right and NF4 got wrong. The E6 labels were drafted with AI help. We did not do two independent annotations, so there is no interrater agreement.
 
-## E5 full Phi baseline
-The previously recorded Phi results overestimate exact-match accuracy (FP16 93.40% vs 66.41%, INT8 92.12% vs 64.90%, NF4 88.40% vs 57.24%). Actual FP16-to-NF4 degradation is 9.17 percentage points; Phi estimates 5.00 points and detects 50 of 236 flipped problems (21.19%). The proposed 2-point gap-error and 70% detection targets were not met. See the recomputed E5 CSVs for precise values.
+## E5: Phi-3.5-mini on the full set
+Phi marks almost everything as correct. Its accuracy estimates are 93.40% for FP16 (exact match 66.41%), 92.12% for 8-bit (64.90%) and 88.40% for NF4 (57.24%). The real FP16 to NF4 drop is 9.17 points, but Phi only sees 5.00 points, and it catches 50 of the 236 flipped problems (21.19%). It misses both targets we set in the proposal (gap error under 2 points, at least 70% detection). The exact numbers are in the phi_e5_*.csv files.
 
-## Alternative local judge experiments
-Reasoning Phi and DeepSeek were evaluated on 10 responses; Qwen Math INT8 was evaluated on 100. The recovered verdict coverage was 90%, 70%, and 68% respectively. These exploratory configurations did not establish a reliable improvement. Original raw outputs and post-hoc recovery summaries are retained where available.
+## Other local judges
+We tried Phi with a reasoning prompt and a DeepSeek reasoning model on 10 responses, and Qwen2.5-Math in 8-bit on 100. We could get a usable verdict for 90%, 70% and 68% of responses respectively, and none of them was clearly better than plain Phi. The raw outputs are saved, and for some of them the verdict had to be parsed out of longer text afterwards.
 
-## Hosted API experiments
-Gemini 2.5 Flash achieved 70% agreement and 100% verdict coverage on the initial 10-case pilot. The full 100-case extension was limited by API quota. GPT-OSS-120B through Groq is evaluated below.
+## API judges
+Gemini 2.5 Flash agreed with exact match on 7 of 10 responses and always returned a valid verdict. We could not run the full 100 because of the free API quota. GPT-OSS-120B through Groq is below.
 
-## E7 fixed balanced 100-response pilot
-GPT-OSS-120B achieved 83.00% agreement, 100.00% coverage, 96.00% sensitivity, 70.00% specificity and kappa 0.6600. Phi achieved 61.62% agreement, 99.00% coverage and 22.45% specificity. GPT-OSS correctly classified 83/100 versus 61/100 for Phi. False positives decreased from 38 to 15, while false negatives increased from 0 to 2.
-The proposed cascade reproduced standalone GPT-OSS verdicts on 100/100 and would require 89/100 cloud calls (simulated). Consensus left 26 unresolved. This compares judge configurations, not the causal effect of model size.
+## Judge comparison on the fixed 100-response sample
+GPT-OSS-120B: 83.00% agreement, a valid verdict for all 100, 96.00% sensitivity, 70.00% specificity, kappa 0.66.
+Phi: 61.62% agreement, 99 valid verdicts, 22.45% specificity.
+GPT-OSS got 83 of 100 right against 61 for Phi. False acceptances went from 38 to 15, and false rejections went from 0 to 2.
 
-## E6 and GPT-OSS follow-up
-GPT-OSS verdicts available for 50/50 E6 examples. See e6_selected_judge_detection.csv when all 50 verdicts are present. Full follow-up checkpoint: 329/3957 saved. Full GPT-OSS/hybrid E5 metrics are not established. The partial checkpoint prioritizes E6 and is not a representative sample.
+The cascade (keep Phi's INCORRECT, otherwise ask GPT-OSS) gave the same verdict as GPT-OSS alone on all 100 and would have needed 89 API calls instead of 100. This is worked out from the saved verdicts, not from a real cascade run. The consensus judge (both must agree) left 26 responses without a verdict. These are different judge setups, so the comparison does not show the effect of model size by itself.
 
-## Challenges, disclosures and future work
-Hosted API quotas and unavailable paid-tier upgrades at the time of the experiment limited the full GPT-OSS follow-up; available local GPU memory constrained use of large open-weight models. Exact-match grading may penalize mathematically correct answers with formatting failures. The fixed 100-response pilot is balanced by exact-match labels and was used for model selection, not independent held-out validation. Cascade API savings are simulated; total compute cost and latency are not established. E6 labels remain preliminary unless independently validated. AI assistance was used for E6 draft annotations and for coding, organization and documentation support in this workflow; independent human verification and the actual extent of AI use must be disclosed accurately in the submission. The smaller model pilots used post-hoc verdict parsing, which is distinct from the original format adherence. No new inference was performed by this submission continuation. Future work: full GPT-OSS evaluation, independent E6 annotation and held-out validation, and an end-to-end cascade benchmark.
+## E6 with GPT-OSS
+We have GPT-OSS verdicts for all 50 E6 problems (see e6_selected_judge_detection.csv). For the full set we only got 329 of 3,957 verdicts before running out of API quota, so there is no full-set E5 result for GPT-OSS or the cascade. The 329 were chosen to cover E6 first, so they are not a random sample.
+
+## Problems we ran into and limitations
+- The Groq free tier limits stopped the full GPT-OSS run, and we could not get a paid tier in time. The T4 also does not have enough memory for large open judges.
+- Exact match marks some correct answers wrong when the format is off (see E4).
+- The 100-response sample is balanced between correct and incorrect and was also used to choose GPT-OSS, so it is not a held-out test.
+- The cascade savings are calculated, not measured, and we did not measure its cost or speed.
+- The E6 labels are preliminary until both of us label them independently.
+- We used AI assistance to draft the E6 labels and for help with code, organizing results and documentation.
+- No new model runs were done for this part; everything here comes from saved outputs.
+
+Next steps: run GPT-OSS on all responses, do the independent E6 labeling, test on held-out data, and time a real cascade.
 
 <!-- E6_H5_ADDENDUM -->
-## E6 — H3 and H5 exploratory conclusions
-The fixed sample contains 22 reasoning/logic errors, 9 calculation errors, 9 copying/missing-condition errors, 9 formatting/extraction errors, and 1 ambiguous case. Reasoning/logic and calculation account for 31/50 (62%), versus 9/50 (18%) formatting/extraction. This descriptively supports H3 within this selected flipped-case sample.
+## E6: H3 and H5
+In the 50-problem sample there are 22 reasoning or logic errors, 9 calculation errors, 9 copying or missing-condition errors, 9 format or extraction errors and 1 unclear case. Logic and calculation together are 31 of 50 (62%), against 9 of 50 (18%) for format. So in this sample H3 holds.
 
-H5 was examined using an AI-assisted post-hoc rubric: 27 mathematical errors had a plausible overall derivation with a local wrong step, 12 had a more fundamental setup error, and 1 was unclear (problem 906). Formatting-only and the previously ambiguous case 93 were excluded from this comparison. Phi missed 16/27 (59.26%) plausible-derivation errors and 11/12 (91.67%) other mathematical errors; it also missed the one borderline case. Although plausible-derivation cases account for 16/28 (57.14%) of Phi's misses, they make up 27/40 (67.50%) of the mathematical-error sample. Thus the misses are not disproportionately concentrated in plausible derivations under this rubric, and H5 is not clearly supported. GPT-OSS detected 39/40 (97.50%) of the preliminary mathematical errors; see e6_h5_by_group.csv for its subgroup results. These are descriptive results, not causal or independently validated findings.
+For H5 we split the math errors into two groups: 27 where the solution looks reasonable overall but has one wrong step, and 12 where the setup itself is wrong. One case (problem 906) did not fit either. We left out the format-only cases and the unclear problem 93. Phi missed 16 of 27 (59.26%) in the first group and 11 of 12 (91.67%) in the second, plus the borderline case. The reasonable-looking errors are 16 of Phi's 28 misses (57.14%) but 27 of the 40 math errors (67.50%), so Phi's misses are not concentrated in them and H5 is not supported. GPT-OSS caught 39 of the 40 math errors (97.50%); the breakdown is in e6_h5_by_group.csv. This is a description of one small sample, not a validated result.
 
-Independent human annotation was skipped because of the project timeline; interrater agreement was not measured. H3 and H5 annotations are AI-assisted and post-hoc, not independent human ground truth. The analysis is complete within the reduced submission scope, while the original independent-review requirement remains unmet.
+We did not get to the two independent human annotations because of time, so there is no interrater agreement. The H3 and H5 labels were drafted with AI help after the fact and are not independent ground truth.

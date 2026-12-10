@@ -22,7 +22,7 @@ The project builds on Li et al., *Evaluating Quantized Large Language Models* (I
 | Accuracy estimated by Phi-3.5-mini judge | 93.4% | 92.1% | 88.4% |
 
 - The 8-bit model is not significantly worse than FP16 (1.5 points, p = 0.198). NF4 loses 9.2 points (p < 0.001).
-- NF4 loses more on problems with more reasoning steps (odds ratio 1.20 per step, p = 0.0085), but the per-group numbers are noisy.
+- NF4 is significantly worse than FP16 in every reasoning-step group. It loses more on problems with more steps (odds ratio 1.20 per step, p = 0.0085), but this trend goes away once question length is controlled for (odds ratio 1.01, p = 0.87), so longer questions explain it at least as well as more steps.
 - Quantization saved memory but made generation slower on the T4: 8-bit was about 4x slower than FP16, NF4 about 1.3 to 1.6x slower.
 - The Phi-3.5-mini judge accepts almost everything. It sees a 5.0-point gap between FP16 and NF4 instead of 9.2, and catches 50 of the 236 problems that FP16 solved and NF4 got wrong (21%). We had set targets of a gap error under 2 points and at least 70% detection before running it, and it missed both.
 - A larger judge (GPT-OSS-120B through the Groq API) did much better on a 100-response pilot: 83% agreement with exact match and kappa 0.66, against 62% for Phi.
@@ -35,9 +35,9 @@ Details for each experiment are below.
 |---|---|---|---|
 | E0 | Pipeline check: FP16 on the first 100 problems, grader checked by hand | `run_generation.py`, `grading.py` | `results/pilot/` |
 | E1 | Accuracy per variant, paired tests, answer flips | `analysis.py` | `results/e1_*.csv`, `results/flipped_ids.csv` |
-| E2 | Accuracy loss by number of reasoning steps | `analysis.py` | `results/e2_*.csv` |
-| E3 | Weight memory, peak memory, latency, throughput | `benchmark_latency.py` | `results/e3_*.csv` |
-| E4 | Missing answers, truncation, repetition, output length | `analysis_e4.py` | `results/judge_final/e4_behavior.csv` |
+| E2 | Accuracy loss by number of reasoning steps, per-group bootstrap CIs, covariate check | `analysis.py` | `results/e2_*.csv` |
+| E3 | Weight memory, peak memory, latency, throughput | `benchmark_latency.py` (medians: `analysis.py`) | `results/e3_*.csv` |
+| E4 | Missing answers, truncation, repetition, output length, Wilson CIs | `analysis_e4.py` | `results/judge_final/e4_behavior.csv`, `results/e4_behavior_ci.csv` |
 | E5 | Phi-3.5-mini judge vs exact match on all 3,957 responses | `judge.py`, `analysis_e5.py` | `results/judge_final/phi_*` |
 | E6 | Error analysis of 50 problems FP16 solved and NF4 missed | `analysis_e6.py` | `results/judge_final/e6_*` |
 | Judge comparison | Other judges (GPT-OSS-120B, Gemini 2.5 Flash, smaller local models) on a fixed 100-response sample | `judge_gpt_oss.py`, `hybrid_judge.py`, `analysis_e7.py` | `results/judge_final/e7_*`, `judge_selection_history.csv` |
@@ -149,7 +149,7 @@ All variants answer the same 1,319 problems, so the comparisons are paired. We u
 | FP16 vs NF4 | 9.2 | 6.5 to 12.0 | 236 / 115 | < 0.001 |
 | 8-bit vs NF4 | 7.7 | 5.0 to 10.4 | 219 / 118 | < 0.001 |
 
-We call a drop meaningful if it is at least 3 points and Holm p < 0.05. NF4 meets that against both FP16 and 8-bit. 8-bit does not: its flips go both ways and roughly cancel out. We fixed the 3-point threshold after seeing the overall accuracies, so it was not set in advance.
+We call a drop meaningful if it is at least 3 points and Holm p < 0.05. NF4 meets that against both FP16 and 8-bit. 8-bit does not: its flips go both ways and roughly cancel out. The 3-point threshold comes from section 8.6 of the proposal, so it was set before any runs.
 
 `results/flipped_ids.csv` lists every problem FP16 solved that 8-bit or NF4 missed. E6 uses it.
 
@@ -157,14 +157,27 @@ We call a drop meaningful if it is at least 3 points and Holm p < 0.05. NF4 meet
 
 Problems are grouped by the number of lines in the reference solution.
 
-| Steps | n | FP16 | 8-bit | NF4 | NF4 drop |
-|---|---|---|---|---|---|
-| 2 | 326 | 74.2% | 73.3% | 66.6% | 7.7 |
-| 3 | 371 | 72.0% | 68.7% | 62.0% | 10.0 |
-| 4 | 297 | 63.0% | 59.9% | 51.5% | 11.4 |
-| 5+ | 325 | 55.4% | 56.6% | 47.7% | 7.7 |
+| Steps | n | FP16 | 8-bit | NF4 | 8-bit drop (95% CI) | NF4 drop (95% CI) |
+|---|---|---|---|---|---|---|
+| 2 | 326 | 74.2% | 73.3% | 66.6% | 0.9 (-2.8 to 4.6) | 7.7 (2.5 to 12.9) |
+| 3 | 371 | 72.0% | 68.7% | 62.0% | 3.2 (-1.1 to 7.5) | 10.0 (4.9 to 15.1) |
+| 4 | 297 | 63.0% | 59.9% | 51.5% | 3.0 (-1.7 to 7.7) | 11.4 (6.1 to 17.2) |
+| 5+ | 325 | 55.4% | 56.6% | 47.7% | -1.2 (-6.2 to 3.4) | 7.7 (1.8 to 13.5) |
 
-Among the 876 problems FP16 solved, a logistic regression of "NF4 got it wrong" on step count (5+ coded as 5) gives an odds ratio of 1.20 per step (95% CI 1.05 to 1.38, p = 0.0085). So NF4 does lose more on longer problems, but the per-group drops are not monotone and the intervals are wide.
+The intervals are paired bootstrap intervals inside each group (10,000 resamples, seed 42, `results/e2_group_bootstrap.csv`). NF4 is significantly worse than FP16 in every group; 8-bit is not significantly worse in any group.
+
+Among the 876 problems FP16 solved, a logistic regression of "NF4 got it wrong" on step count (5+ coded as 5) gives an odds ratio of 1.20 per step (95% CI 1.05 to 1.38, p = 0.0085). The per-group drops are not monotone, though.
+
+As a robustness check (proposal section 8.3) we added problem-level covariates to the same regression: question length in words, how many numbers the question contains, and log10 of the reference answer. All three are standardized (`results/e2_trend_covariates.csv`).
+
+| Term | Odds ratio | 95% CI | p |
+|---|---|---|---|
+| Steps (per step) | 1.01 | 0.87 to 1.18 | 0.87 |
+| Question length (per SD) | 1.57 | 1.33 to 1.85 | < 0.001 |
+| Numbers in question (per SD) | 1.07 | 0.92 to 1.26 | 0.38 |
+| log10 answer size (per SD) | 1.11 | 0.96 to 1.29 | 0.17 |
+
+Step count and question length are correlated (Spearman 0.36 among these problems). With question length in the model the step effect disappears, so we cannot say the extra loss comes from more reasoning steps rather than from longer questions. The proposal did not name the covariates, so we picked these ones.
 
 ### E3: memory and speed (Tesla T4)
 
@@ -182,6 +195,8 @@ Each precision runs in a fresh process. Every call produces exactly 128 new toke
 - 8-bit weights take 58% of FP16, not 50%. NF4 takes 37%.
 - On this GPU, quantization did not make anything faster. The likely reason is the cost of dequantizing weights during generation, but we did not measure that directly.
 - One NF4 batch-1 repeat took 9.5 s while the others took 5.6 to 6.3 s, which explains the large sd in that row. Raw timings are in `results/e3_*_raw.csv`.
+- Medians from the same repeats (`results/e3_median.csv`): batch 1 is 3.92 s for FP16 (range 3.88 to 5.36), 18.82 s for 8-bit (18.32 to 19.79) and 6.15 s for NF4 (5.59 to 9.52); batch 32 is 5.87 s, 22.96 s and 7.73 s. Same ordering and conclusions as the means.
+- Peak memory comes from `torch.cuda.max_memory_allocated()` only. The `nvidia-smi` cross-check planned in the proposal was not done.
 - The `*_gpu_metrics.csv` files next to the full runs come from the batch-32 accuracy runs, not from this benchmark.
 
 ### E4: output behavior
@@ -198,6 +213,8 @@ Each precision runs in a fresh process. Every call produces exactly 128 new toke
 | Accuracy among answered | 73.7% | 73.4% | 65.1% |
 
 About one response in ten breaks the answer format in every variant, so formatting is not what separates them. Among answered responses, FP16 and 8-bit are almost identical, while NF4 is still about 8.5 points lower. The NF4 loss is mostly in the math itself. NF4 also writes shorter answers and more often leaves out the final line.
+
+Wilson 95% intervals for these rates are in `results/e4_behavior_ci.csv`. The no-parsable-answer intervals overlap across variants (FP16 8.4 to 11.6%, NF4 10.5 to 14.0%), so that difference is not clear. The missing final line is: FP16 1.4 to 3.0%, NF4 3.4 to 5.6%. Accuracy among answered is 71.1 to 76.1% for FP16 and 62.4 to 67.8% for NF4.
 
 ### E5: Phi-3.5-mini judge vs exact match
 
@@ -271,7 +288,7 @@ The E6 labels were drafted with help from an AI assistant. We did not have time 
 | | Hypothesis | Outcome |
 |---|---|---|
 | H1 | 8-bit costs a few points and halves weight memory | Partly. The drop is 1.5 points and not significant. Weights shrink to 58%, not 50%. |
-| H2 | 4-bit costs a lot, more on longer problems | Supported. 9.2 points; odds ratio 1.20 per step. Per-group drops are not monotone. |
+| H2 | 4-bit costs a lot, more on longer problems | Partly. The 9.2-point drop is supported and NF4 is worse in every step group. The step trend (odds ratio 1.20 per step) disappears once question length is controlled for, so more reasoning steps is not clearly the cause. |
 | H3 | 4-bit errors are mostly logic or arithmetic, not format | Supported in the E6 sample (62% vs 18%). |
 | H4 | The judge sees the right direction but scores higher and underestimates the gap | Supported. Gap seen as 5.0 vs 9.2 points; accuracy overestimated by 27 to 31 points. |
 | H5 | Judge misses are mostly plausible solutions with one wrong step | Not supported. |
@@ -299,8 +316,7 @@ The E6 labels were drafted with help from an AI assistant. We did not have time 
 │   ├── analysis_e6.py        # E6 summary
 │   ├── judge_gpt_oss.py      # GPT-OSS-120B judge through Groq
 │   ├── hybrid_judge.py       # consensus and cascade routing
-│   ├── analysis_e7.py        # judge comparison metrics
-│   └── prepare_data.py       # empty; data prep is in the notebook
+│   └── analysis_e7.py        # judge comparison metrics
 ├── data/
 │   ├── gsm8k_clean.jsonl     # 1,319 problems
 │   └── gsm8k_pilot100.jsonl
@@ -347,7 +363,7 @@ Generation and E3 need a CUDA GPU. Everything else runs on CPU from the saved fi
    ```
    Check that each results file has 1,319 lines before grading.
 
-4. E1 and E2: `python src/analysis.py` (options: `--bootstrap 10000 --seed 42 --threshold-points 3.0`).
+4. E1 and E2 (and the E3 medians): `python src/analysis.py` (options: `--bootstrap 10000 --seed 42 --threshold-points 3.0`). Run it after step 5 if you want `e3_median.csv`; it skips that part if the E3 files are missing.
 
 5. E3, one process per precision:
    ```bash
@@ -391,7 +407,18 @@ Versions from the Colab session: Python 3.13, torch 2.14.1+cu130, transformers 5
 - GSM8K has a few questionable labels. They affect all variants equally.
 - The main judge is one small model. The better GPT-OSS results come from a 100-response sample that was also used to pick it.
 - E6 labels are AI-assisted and were not independently annotated, so there is no agreement score.
-- Several thresholds and criteria were fixed after we had seen some results (noted above where it applies).
+- The decision thresholds (3-point practical drop, 2-point gap error, 70% detection) come from the proposal and were set in advance. The E0 pass criteria and the final prompt wording were chosen after seeing pilot results (see E0).
+
+## Changes from the proposal
+
+| Proposal | What we did | Why |
+|---|---|---|
+| Prompt in section 7.4 ("end your answer with Final answer: ⟨number⟩") | Reworded to ask for the number only, with no words or units | The pilot showed the model writing sentences after "Final answer:" (see E0) |
+| E6: two independent human annotators, interrater agreement | One AI-assisted labeling pass, no agreement score | Time; reported as exploratory |
+| E7 (optional): larger 4-bit model vs small FP16 per GB | Not run | Time and GPU budget; replaced by the judge comparison |
+| E3: peak memory cross-checked with `nvidia-smi` | `torch.cuda.max_memory_allocated()` only | Not done during the benchmark runs |
+| E3: medians with spread | Means ± sd in the main table, medians and ranges in `results/e3_median.csv` | Medians were added later from the saved raw timings |
+| Single judge (Phi-3.5-mini) | Phi on all responses, plus GPT-OSS-120B and others on a 100-response sample | Phi failed the pre-set targets, so we checked whether a stronger judge would do better |
 
 ## Future work
 

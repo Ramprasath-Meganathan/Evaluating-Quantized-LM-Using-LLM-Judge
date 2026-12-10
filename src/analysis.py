@@ -2,6 +2,8 @@
 
 Reads results/<variant>/full_<variant>_graded.csv for fp16, int8 and nf4 and writes
 e1_summary.csv, e1_pairs.csv, flipped_ids.csv, e2_by_steps.csv and e2_trend.csv to results/.
+It also writes e2_group_bootstrap.csv, e2_trend_covariates.csv and e3_median.csv
+(the last one from the e3_*_raw.csv timing files).
 
 Usage:  python src/analysis.py
 """
@@ -15,9 +17,9 @@ import pandas as pd
 from scipy.stats import binomtest, norm
 
 def fit_logit(x, y):
-    # one-predictor logistic regression, Newton's method
+    # logistic regression with an intercept, Newton's method (x can have one or more columns)
     X = np.column_stack([np.ones(len(x)), x])
-    beta = np.zeros(2)
+    beta = np.zeros(X.shape[1])
     for _ in range(100):
         mu = 1 / (1 + np.exp(-X @ beta))
         w = mu * (1 - mu)
@@ -34,6 +36,7 @@ def fit_logit(x, y):
 parser = argparse.ArgumentParser()
 parser.add_argument("--results-dir", default="results")
 parser.add_argument("--out-dir", default="results")
+parser.add_argument("--data", default="data/gsm8k_clean.jsonl")
 parser.add_argument("--bootstrap", type=int, default=10000)
 parser.add_argument("--seed", type=int, default=42)
 parser.add_argument("--threshold-points", type=float, default=3.0)
@@ -205,3 +208,97 @@ print(by_steps.round(2).to_string(index=False))
 print()
 print(trend.round(4).to_string(index=False))
 print("Saved to", out_dir)
+
+# ---------------------------------------------------------------------------
+# Extra statistics from the proposal (added later, the outputs above are unchanged)
+# ---------------------------------------------------------------------------
+
+# E2: paired bootstrap CI of the drop inside each step group
+rng_groups = np.random.default_rng(args.seed)
+rows = []
+for g, label in [(2, "2"), (3, "3"), (4, "4"), (5, "5+")]:
+    sub = wide[steps == g]
+    m = len(sub)
+    gidx = rng_groups.integers(0, m, size=(args.bootstrap, m), dtype=np.int32)
+    base = sub["correct_fp16"].to_numpy()
+    for v in ["int8", "nf4"]:
+        comp = sub[f"correct_{v}"].to_numpy()
+        diff = 100 * (base[gidx].mean(axis=1) - comp[gidx].mean(axis=1))
+        low, high = np.percentile(diff, [2.5, 97.5])
+        a_only = int(((base == 1) & (comp == 0)).sum())
+        b_only = int(((base == 0) & (comp == 1)).sum())
+        p = 1.0 if a_only + b_only == 0 else binomtest(a_only, a_only + b_only, 0.5).pvalue
+        rows.append({
+            "steps": label,
+            "compared": v,
+            "n": m,
+            "drop_points": 100 * (base.mean() - comp.mean()),
+            "boot_ci_low": low,
+            "boot_ci_high": high,
+            "fp16_right_only": a_only,
+            "compared_right_only": b_only,
+            "p_mcnemar": p,
+        })
+group_boot = pd.DataFrame(rows)
+
+# E2 robustness check: same regression as above plus problem-level covariates
+questions = pd.read_json(args.data, lines=True).set_index("problem_id").loc[wide.index]
+q = questions["question"].astype(str)
+covariates = pd.DataFrame({
+    "steps": steps.astype(float),
+    "question_words": q.str.split().str.len().astype(float),
+    "numbers_in_question": q.str.replace(",", "").str.count(r"\d+(?:\.\d+)?").astype(float),
+    "log10_abs_answer": np.log10(questions["reference_answer"].astype(float).abs() + 1),
+}, index=wide.index).loc[solved.index]
+
+# standardize everything except steps, so those odds ratios are per 1 SD
+for c in ["question_words", "numbers_in_question", "log10_abs_answer"]:
+    covariates[c] = (covariates[c] - covariates[c].mean()) / covariates[c].std()
+
+beta, cov = fit_logit(covariates.to_numpy(), y)
+rows = []
+for i, name in enumerate(covariates.columns, start=1):
+    se = np.sqrt(cov[i, i])
+    rows.append({
+        "term": name,
+        "unit": "per step" if name == "steps" else "per 1 SD",
+        "odds_ratio": np.exp(beta[i]),
+        "or_ci_low": np.exp(beta[i] - 1.96 * se),
+        "or_ci_high": np.exp(beta[i] + 1.96 * se),
+        "p_value": 2 * norm.sf(abs(beta[i] / se)),
+    })
+trend_cov = pd.DataFrame(rows)
+corr = covariates["steps"].corr(covariates["question_words"], method="spearman")
+
+# E3: median and spread from the raw timing repeats
+rows = []
+for v in variants:
+    raw_path = Path(args.results_dir) / f"e3_{v}_raw.csv"
+    if not raw_path.exists():
+        continue
+    raw = pd.read_csv(raw_path)
+    for bs, grp in raw.groupby("batch_size"):
+        rows.append({
+            "precision": v,
+            "batch_size": bs,
+            "repeats": len(grp),
+            "latency_median_s": grp["latency_s"].median(),
+            "latency_min_s": grp["latency_s"].min(),
+            "latency_max_s": grp["latency_s"].max(),
+            "tokens_per_s_median": grp["tokens_per_s"].median(),
+            "tokens_per_s_min": grp["tokens_per_s"].min(),
+            "tokens_per_s_max": grp["tokens_per_s"].max(),
+        })
+e3_median = pd.DataFrame(rows)
+
+group_boot.to_csv(out_dir / "e2_group_bootstrap.csv", index=False)
+trend_cov.to_csv(out_dir / "e2_trend_covariates.csv", index=False)
+e3_median.to_csv(out_dir / "e3_median.csv", index=False)
+
+print()
+print(group_boot.round(3).to_string(index=False))
+print()
+print(trend_cov.round(4).to_string(index=False))
+print(f"Spearman correlation of steps and question length (FP16-solved problems): {corr:.2f}")
+print()
+print(e3_median.round(3).to_string(index=False))

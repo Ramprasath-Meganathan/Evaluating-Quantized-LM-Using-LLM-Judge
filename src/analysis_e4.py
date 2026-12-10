@@ -175,6 +175,40 @@ def main():
     print("\nE4 analysis completed.")
     print("Saved to:", output_path)
 
+    # Wilson 95% intervals for the rates above (added later, e4_behavior.csv is unchanged)
+    from scipy.stats import binomtest
+
+    ci_rows = []
+    for _, row in summary.iterrows():
+        rates = [
+            ("no_parsable_answer", row["no_answer_count"], row["total_problems"]),
+            ("final_answer_with_words", row["final_answer_with_words_count"], row["total_problems"]),
+            ("no_final_line", row["no_final_line_count"], row["total_problems"]),
+            ("truncated", row["truncated_count"], row["total_problems"]),
+            ("repetition_loop", row["repetition_loop_count"], row["total_problems"]),
+            ("accuracy_among_answered",
+             round(row["accuracy_among_answered_pct"] * row["answered_count"] / 100),
+             row["answered_count"]),
+        ]
+        for metric, k, n in rates:
+            low, high = binomtest(int(k), int(n)).proportion_ci(method="wilson")
+            ci_rows.append({
+                "precision": row["precision"],
+                "metric": metric,
+                "count": int(k),
+                "n": int(n),
+                "rate_pct": 100 * k / n,
+                "wilson_low_pct": 100 * low,
+                "wilson_high_pct": 100 * high,
+            })
+
+    ci = pd.DataFrame(ci_rows)
+    ci_path = ROOT / "results" / "e4_behavior_ci.csv"
+    ci.to_csv(ci_path, index=False)
+    print()
+    print(ci.round(2).to_string(index=False))
+    print("Saved to:", ci_path)
+
 
 if __name__ == "__main__":
     main()
