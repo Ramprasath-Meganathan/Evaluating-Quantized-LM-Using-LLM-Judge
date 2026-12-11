@@ -28,7 +28,7 @@ We have GPT-OSS verdicts for all 50 E6 problems (see e6_selected_judge_detection
 - The 100-response sample is balanced between correct and incorrect and was also used to choose GPT-OSS, so it is not a held-out test.
 - The cascade savings are calculated, not measured, and we did not measure its cost or speed.
 - The E6 labels are preliminary until both of us label them independently.
-- We used AI assistance to draft the E6 labels and for help with code, organizing results and documentation.
+- We used AI assistance to draft the E6 labels and for help with boilerplate code, organizing results and documentation.
 - No new model runs were done for this part; everything here comes from saved outputs.
 
 Next steps: run GPT-OSS on all responses, do the independent E6 labeling, test on held-out data, and time a real cascade.

@@ -9,4 +9,4 @@ scipy==1.16.3
 scikit-learn==1.6.1
 matplotlib==3.10.0
 tqdm==4.67.3
-groq
+groq==1.7.0

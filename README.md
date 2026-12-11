@@ -327,6 +327,14 @@ The E6 labels were drafted with help from an AI assistant. We did not have time 
     └── judge_final/          # E4, E5, E6 and the judge comparison
 ```
 
+Some files in `results/judge_final/` are kept only as a record of how we picked the judge:
+
+- `historical_*`: earlier judge candidates we tried and dropped (Phi and DeepSeek with long reasoning on 10 responses, Qwen2.5-Math in 8-bit on 100). Their scores are summarized in `judge_selection_history.csv`.
+- `gemini_*`: a Gemini 2.5 Flash pilot that stopped at 48 of the planned 100 rows when the free API quota ran out.
+- `gpt_oss_checkpoint_rows.csv`, `gpt_oss_followup_coverage.csv`: the GPT-OSS run on the fixed sample, and how far the follow-up run on the full set got before it stopped.
+
+None of these are used for the main results.
+
 ## How to run
 
 ```bash
