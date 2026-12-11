@@ -1,0 +1,7 @@
+Human annotation,ambiguous,arithmetic_error,formatting_error,logical_error,misinterpretation,missing_step
+ambiguous,1,0,0,0,0,0
+arithmetic_error,0,9,0,0,0,0
+formatting_error,0,0,9,0,0,0
+logical_error,0,0,0,6,2,0
+misinterpretation,0,0,0,7,5,1
+missing_step,0,0,1,2,0,7

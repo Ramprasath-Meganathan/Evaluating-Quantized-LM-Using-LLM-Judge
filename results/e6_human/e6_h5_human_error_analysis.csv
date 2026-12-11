@@ -1,0 +1,6 @@
+proposal_category_ram,CORRECT,INCORRECT,INVALID,Total,Judge_acceptance_pct
+calculation,7,2,0,9,77.77777777777779
+copying_missing_conditions,7,3,0,10,70.0
+format_extraction,9,0,0,9,100.0
+other,0,1,0,1,0.0
+reasoning_logic,14,7,0,21,66.66666666666666

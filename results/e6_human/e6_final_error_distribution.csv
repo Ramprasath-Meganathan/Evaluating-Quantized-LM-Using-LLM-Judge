@@ -1,0 +1,6 @@
+,human_count,ai_count,human_pct,ai_pct
+calculation,9,9,18.0,18.0
+copying_missing_conditions,10,8,20.0,16.0
+format_extraction,9,10,18.0,20.0
+other,1,1,2.0,2.0
+reasoning_logic,21,22,42.0,44.0

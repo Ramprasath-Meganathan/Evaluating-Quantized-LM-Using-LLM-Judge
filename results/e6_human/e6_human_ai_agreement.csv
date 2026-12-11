@@ -1,0 +1,5 @@
+annotation_field,total_cases,agreements,disagreements,agreement_pct,cohens_kappa
+primary_error_type,50,37,13,74.0,0.6809032891507119
+mathematically_correct,50,48,2,96.0,0.8753117206982544
+formatting_failure,50,49,1,98.0,0.9514563106796117
+proposal_error_category,50,46,4,92.0,0.8880179171332587

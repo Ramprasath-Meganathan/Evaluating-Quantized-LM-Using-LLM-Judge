@@ -1,0 +1,2 @@
+sample_size,mathematically_incorrect,detected_errors,missed_errors,invalid_verdicts,detection_rate_pct,miss_rate_pct,primary_annotation,secondary_annotation
+50,41,13,28,0,31.70731707317073,68.29268292682927,Human,AI-generated and AI-verified
